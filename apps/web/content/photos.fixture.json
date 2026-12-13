@@ -5,11 +5,13 @@
     "height": 322,
     "alt": {
       "en": "Portrait photography",
-      "uk": "Портретна фотографія"
+      "uk": "Портретна фотографія",
+      "cs": "Portrétní fotografie"
     },
     "caption": {
       "en": "Portrait photography",
-      "uk": "Портретна фотографія"
+      "uk": "Портретна фотографія",
+      "cs": "Portrétní fotografie"
     },
     "collection": "selected",
     "order": 0,
@@ -22,11 +24,13 @@
     "height": 427,
     "alt": {
       "en": "Landscape photography",
-      "uk": "Пейзажна фотографія"
+      "uk": "Пейзажна фотографія",
+      "cs": "Krajinná fotografie"
     },
     "caption": {
       "en": "Landscape photography",
-      "uk": "Пейзажна фотографія"
+      "uk": "Пейзажна фотографія",
+      "cs": "Krajinná fotografie"
     },
     "collection": "selected",
     "order": 1,
@@ -39,11 +43,13 @@
     "height": 428,
     "alt": {
       "en": "Lifestyle photography",
-      "uk": "Фотографія повсякденного життя"
+      "uk": "Фотографія повсякденного життя",
+      "cs": "Lifestyle fotografie"
     },
     "caption": {
       "en": "Lifestyle photography",
-      "uk": "Фотографія повсякденного життя"
+      "uk": "Фотографія повсякденного життя",
+      "cs": "Lifestyle fotografie"
     },
     "collection": "selected",
     "order": 2,
@@ -56,11 +62,13 @@
     "height": 427,
     "alt": {
       "en": "Wedding photography",
-      "uk": "Весільна фотографія"
+      "uk": "Весільна фотографія",
+      "cs": "Svatební fotografie"
     },
     "caption": {
       "en": "Wedding photography",
-      "uk": "Весільна фотографія"
+      "uk": "Весільна фотографія",
+      "cs": "Svatební fotografie"
     },
     "collection": "selected",
     "order": 3,
@@ -73,11 +81,13 @@
     "height": 427,
     "alt": {
       "en": "Product photography",
-      "uk": "Предметна фотографія"
+      "uk": "Предметна фотографія",
+      "cs": "Produktová fotografie"
     },
     "caption": {
       "en": "Product photography",
-      "uk": "Предметна фотографія"
+      "uk": "Предметна фотографія",
+      "cs": "Produktová fotografie"
     },
     "collection": "selected",
     "order": 4,
@@ -90,11 +100,13 @@
     "height": 427,
     "alt": {
       "en": "Event photography",
-      "uk": "Фотографія подій"
+      "uk": "Фотографія подій",
+      "cs": "Fotografování událostí"
     },
     "caption": {
       "en": "Event photography",
-      "uk": "Фотографія подій"
+      "uk": "Фотографія подій",
+      "cs": "Fotografování událostí"
     },
     "collection": "selected",
     "order": 5,

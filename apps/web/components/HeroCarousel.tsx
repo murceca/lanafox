@@ -92,14 +92,22 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
   };
 
   const carouselLabel =
-    locale === "uk" ? "Обрані фотографії" : "Featured photographs";
+    locale === "uk"
+      ? "Обрані фотографії"
+      : locale === "cs"
+        ? "Vybrané fotografie"
+        : "Featured photographs";
   const pauseLabel = paused
     ? locale === "uk"
       ? "Відтворити слайд-шоу"
-      : "Play slideshow"
+      : locale === "cs"
+        ? "Spustit prezentaci"
+        : "Play slideshow"
     : locale === "uk"
       ? "Призупинити слайд-шоу"
-      : "Pause slideshow";
+      : locale === "cs"
+        ? "Pozastavit prezentaci"
+        : "Pause slideshow";
 
   return (
     <section
@@ -192,7 +200,11 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
               type="button"
               className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
               aria-label={
-                locale === "uk" ? `Слайд ${i + 1}` : `Slide ${i + 1}`
+                locale === "uk"
+                  ? `Слайд ${i + 1}`
+                  : locale === "cs"
+                    ? `Snímek ${i + 1}`
+                    : `Slide ${i + 1}`
               }
               aria-current={i === index ? "true" : undefined}
               onClick={() => {

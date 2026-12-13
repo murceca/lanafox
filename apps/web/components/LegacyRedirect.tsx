@@ -6,12 +6,15 @@ import { href, type Slug } from "../content/site";
 export function LegacyRedirect({ slug }: { slug: Slug }) {
   const defaultTarget = href("en", slug);
   const ukTarget = href("uk", slug);
+  const csTarget = href("cs", slug);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const target = params.get("lang") === "uk" ? ukTarget : defaultTarget;
+    const lang = params.get("lang");
+    const target =
+      lang === "uk" ? ukTarget : lang === "cs" ? csTarget : defaultTarget;
     window.location.replace(target);
-  }, [defaultTarget, ukTarget]);
+  }, [defaultTarget, ukTarget, csTarget]);
 
   return (
     <div style={{ maxWidth: 640, margin: "4rem auto", padding: "0 1.5rem", textAlign: "center" }}>
@@ -20,6 +23,10 @@ export function LegacyRedirect({ slug }: { slug: Slug }) {
         Redirecting to <a href={defaultTarget}>{defaultTarget}</a> ·{" "}
         <a href={ukTarget} lang="uk">
           Українська версія ({ukTarget})
+        </a>{" "}
+        ·{" "}
+        <a href={csTarget} lang="cs">
+          Česká verze ({csTarget})
         </a>
       </p>
     </div>

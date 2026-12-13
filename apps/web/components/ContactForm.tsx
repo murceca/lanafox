@@ -83,8 +83,10 @@ export function ContactForm({ locale }: { locale: Locale }) {
             <p className={styles.alertTitle}>{t.success}</p>
             <p>
               {locale === "uk"
-                ? "Ми зв’яжемось із Вами якомога швидше."
-                : "We will reach you as soon as possible."}
+                ? "Ми зв’яжемося з Вами якомога швидше."
+                : locale === "cs"
+                  ? "Ozveme se Vám co nejdříve."
+                  : "We will get back to you as soon as possible."}
             </p>
             <button
               type="button"
@@ -98,7 +100,11 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 setStatus("idle");
               }}
             >
-              {locale === "uk" ? "Надіслати ще одне" : "Send another message"}
+              {locale === "uk"
+                ? "Надіслати ще одне повідомлення"
+                : locale === "cs"
+                  ? "Odeslat další zprávu"
+                  : "Send another message"}
             </button>
           </div>
         ) : (

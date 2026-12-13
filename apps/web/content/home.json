@@ -150,5 +150,81 @@
     ],
     "testimonials_1_footer": "З нетерпінням чекаю наступної фотосесії!",
     "testimonials_1_footer_name": "Марина"
+  },
+  "cs": {
+    "carousel_alt_1": "Zlatý podzim v přírodě",
+    "carousel_alt_2": "Podzimní alej se spadaným listím",
+    "carousel_alt_3": "Elegantní interiér hotelu",
+    "about_block_photo_alt": "Svitlana Hryshchuk",
+    "about_block": "Lana Fox Fotografka",
+    "description": [
+      [
+        {
+          "text": "Ahoj! Jmenuji se Svitlana a jsem fotografka."
+        }
+      ],
+      [
+        {
+          "text": "Baví mě fotografie, hudba a programování. Při své práci používám digitální zrcadlovku Nikon, která mi pomáhá vytvářet vysoce kvalitní snímky. Velkou pozornost věnuji také postprodukci a retuši, takže si můžete být jisti, že Vašemu fotoalbu dodám ještě více života, barev a stylu! Ráda Vám pomohu zachytit krásné okamžiky Vašeho života."
+        }
+      ],
+      [
+        {
+          "text": "Pokud máte jakékoli dotazy nebo si chcete rezervovat focení, neváhejte mě "
+        },
+        {
+          "text": "kontaktovat",
+          "href": "/contact"
+        },
+        {
+          "text": "."
+        }
+      ],
+      [
+        {
+          "text": "Děkuji, že jste si našli čas prohlédnout si můj web a "
+        },
+        {
+          "text": "portfolio",
+          "href": "/portfolio"
+        },
+        {
+          "text": ". Těším se na brzké setkání!"
+        }
+      ]
+    ],
+    "footer_text": "Vaše fotografka,",
+    "footer_name": "Lana Fox",
+    "services": "SLUŽBY",
+    "services_portrait": "PORTRÉTNÍ FOTOGRAFIE",
+    "services_landscape": "KRAJINNÁ FOTOGRAFIE",
+    "services_product": "PRODUKTOVÁ FOTOGRAFIE",
+    "services_event": "FOTOGRAFOVÁNÍ UDÁLOSTÍ",
+    "services_wedding": "SVATEBNÍ FOTOGRAFIE",
+    "services_lifestyle": "LIFESTYLE FOTOGRAFIE",
+    "services_fashion": "MÓDNÍ FOTOGRAFIE",
+    "services_editing": "RETUŠ FOTOGRAFIÍ",
+    "testimonials": "RECENZE",
+    "testimonials_1_photo_alt": "Maryna",
+    "testimonials_1_title": "Děkuji, Svitlano, za fantastické focení!",
+    "testimonials_1_description": [
+      [
+        {
+          "text": "Svitlano, jsem Ti moc vděčná za Tvou úžasnou práci a nasazení. Jsi vždy tak milý a pozitivní člověk."
+        }
+      ],
+      [
+        {
+          "text": "Obvykle jsem stydlivá a při focení se cítím trochu nesvá, ale s Tebou to byla úplně jiná zkušenost. Dokázala jsem se uvolnit a opravdu si to užít."
+        }
+      ],
+      [
+        {
+          "text": "Výsledkem je série naprosto úžasných fotografií! Chci se na ně dívat znovu a znovu :) Některé z nich ve mně postupem času odhalily nové stránky a teď je mám ráda ještě víc. Na fotkách jsem vždy sama sebou, a toho si opravdu cením."
+        }
+      ]
+    ],
+    "testimonials_1_footer": "Těším se na další spolupráci!",
+    "testimonials_1_footer_name": "Maryna"
   }
 }

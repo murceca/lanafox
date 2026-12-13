@@ -5,15 +5,15 @@ import { fileURLToPath } from "node:url";
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(rootDir, "apps", "web", "out");
 
-async function stampUkLang(dir) {
+async function stampHtmlLang(dir, lang) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      await stampUkLang(full);
+      await stampHtmlLang(full, lang);
     } else if (entry.name.endsWith(".html")) {
       const html = await fs.readFile(full, "utf8");
-      const updated = html.replace(/<html lang="en"/g, '<html lang="uk"');
+      const updated = html.replace(/<html lang="en"/g, `<html lang="${lang}"`);
       if (updated !== html) {
         await fs.writeFile(full, updated, "utf8");
       }
@@ -21,7 +21,8 @@ async function stampUkLang(dir) {
   }
 }
 
-await stampUkLang(path.join(outDir, "uk"));
+await stampHtmlLang(path.join(outDir, "uk"), "uk");
+await stampHtmlLang(path.join(outDir, "cs"), "cs");
 
 const requiredFiles = [
   "404.html",
@@ -30,14 +31,19 @@ const requiredFiles = [
   "staticwebapp.config.json",
   "en/index.html",
   "uk/index.html",
+  "cs/index.html",
   "en/portfolio/index.html",
   "uk/portfolio/index.html",
+  "cs/portfolio/index.html",
   "en/contact/index.html",
   "uk/contact/index.html",
+  "cs/contact/index.html",
   "en/privacy-policy/index.html",
   "uk/privacy-policy/index.html",
+  "cs/privacy-policy/index.html",
   "en/terms-and-conditions/index.html",
   "uk/terms-and-conditions/index.html",
+  "cs/terms-and-conditions/index.html",
 ];
 
 for (const rel of requiredFiles) {

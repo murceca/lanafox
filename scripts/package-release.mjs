@@ -21,6 +21,7 @@ async function ensureWebOut() {
     await fs.access(path.join(webOutDir, "staticwebapp.config.json"));
     await fs.access(path.join(webOutDir, "en", "index.html"));
     await fs.access(path.join(webOutDir, "uk", "index.html"));
+    await fs.access(path.join(webOutDir, "cs", "index.html"));
   } catch {
     throw new Error(
       "Missing static export in apps/web/out. Run `npm run build:preview`, `npm run build:fixture`, or `npm run build` before `npm run package:release`.",

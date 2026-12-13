@@ -9,6 +9,7 @@ export interface PageMetadata {
     languages: {
       en: string;
       uk: string;
+      cs: string;
       "x-default": string;
     };
   };
@@ -67,6 +68,7 @@ export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
       languages: {
         en: origin + href("en", slug),
         uk: origin + href("uk", slug),
+        cs: origin + href("cs", slug),
         "x-default": origin + href("en", slug),
       },
     },
@@ -75,7 +77,7 @@ export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
       description,
       url: origin + href(locale, slug),
       siteName: "Lana Fox",
-      locale: locale === "uk" ? "uk_UA" : "en_GB",
+      locale: locale === "uk" ? "uk_UA" : locale === "cs" ? "cs_CZ" : "en_GB",
       type: "website",
       images: [
         {
@@ -98,6 +100,7 @@ export function buildSitemap() {
         languages: {
           en: origin + href("en", slug),
           uk: origin + href("uk", slug),
+          cs: origin + href("cs", slug),
           "x-default": origin + href("en", slug),
         },
       },

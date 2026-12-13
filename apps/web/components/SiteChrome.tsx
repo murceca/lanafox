@@ -81,7 +81,24 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     },
   ];
 
-  const menuLabel = locale === "uk" ? "Меню навігації" : "Navigation menu";
+  const menuLabel =
+    locale === "uk"
+      ? "Меню навігації"
+      : locale === "cs"
+        ? "Navigační menu"
+        : "Navigation menu";
+  const primaryNavLabel =
+    locale === "uk"
+      ? "Основна навігація"
+      : locale === "cs"
+        ? "Hlavní navigace"
+        : "Primary navigation";
+  const siteLangLabel =
+    locale === "uk"
+      ? "Мова сайту"
+      : locale === "cs"
+        ? "Jazyk webu"
+        : "Site language";
 
   return (
     <header className={styles.header}>
@@ -97,7 +114,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </a>
 
         <div className={styles.desktopBar}>
-          <nav aria-label={ locale === "uk" ? "Основна навігація" : "Primary navigation" }>
+          <nav aria-label={primaryNavLabel}>
             <ul className={styles.navList}>
               {navItems.map((item) => (
                 <li key={item.label}>
@@ -133,7 +150,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <div
               className={styles.langSwitcher}
               role="group"
-              aria-label={locale === "uk" ? "Мова сайту" : "Site language"}
+              aria-label={siteLangLabel}
             >
               <a
                 href={href("uk", slug)}
@@ -142,6 +159,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 aria-current={locale === "uk" ? "true" : undefined}
               >
                 UK
+              </a>
+              <a
+                href={href("cs", slug)}
+                lang="cs"
+                className={`${styles.langLink} ${locale === "cs" ? styles.langLinkActive : ""}`}
+                aria-current={locale === "cs" ? "true" : undefined}
+              >
+                CS
               </a>
               <a
                 href={href("en", slug)}
@@ -215,6 +240,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 aria-current={locale === "uk" ? "true" : undefined}
               >
                 Українська (UK)
+              </a>
+              <a
+                href={href("cs", slug)}
+                lang="cs"
+                className={`${styles.langLink} ${locale === "cs" ? styles.langLinkActive : ""}`}
+                aria-current={locale === "cs" ? "true" : undefined}
+              >
+                Čeština (CS)
               </a>
               <a
                 href={href("en", slug)}
