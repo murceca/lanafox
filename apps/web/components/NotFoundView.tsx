@@ -19,7 +19,7 @@ export function NotFoundView() {
           <img
             className={styles.image}
             src="/images/not-found/720w.jpg"
-            alt="Page not found / Сторінку не знайдено"
+            alt="Page not found / Сторінку не знайдено / Stránka nenalezena"
             width={w}
             height={h}
           />
@@ -33,12 +33,18 @@ export function NotFoundView() {
         <p className={styles.subtext} lang="uk">
           На жаль, сторінку не знайдено.
         </p>
+        <p className={styles.subtext} lang="cs">
+          Stránka bohužel nebyla nalezena.
+        </p>
         <div className={styles.actions}>
           <a className={styles.linkBtn} href="/en/">
             English Home
           </a>
           <a className={styles.linkBtn} href="/uk/" lang="uk">
             Головна українською
+          </a>
+          <a className={styles.linkBtn} href="/cs/" lang="cs">
+            Domů česky
           </a>
         </div>
       </div>

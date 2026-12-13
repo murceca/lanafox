@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ReactDOM from "react-dom";
-import home from "../content/home.json";
-import { copy, type Locale } from "../content/site";
+import { useTranslations } from "next-intl";
 import {
   getImageDimensions,
   optimizedImageSrcSet,
@@ -17,24 +16,23 @@ interface SlideItem {
   alt: string;
 }
 
-export function HeroCarousel({ locale }: { locale: Locale }) {
-  const t = home[locale];
-  const labels = copy[locale];
+export function HeroCarousel() {
+  const t = useTranslations("Carousel");
   const slides: SlideItem[] = [
     {
       src: "/images/carousel-images/pic2.jpeg",
       baseName: "carousel-pic2",
-      alt: t.carousel_alt_1,
+      alt: t("alt1"),
     },
     {
       src: "/images/carousel-images/pic3.jpeg",
       baseName: "carousel-pic3",
-      alt: t.carousel_alt_2,
+      alt: t("alt2"),
     },
     {
       src: "/images/carousel-images/pic1.jpeg",
       baseName: "carousel-pic1",
-      alt: t.carousel_alt_3,
+      alt: t("alt3"),
     },
   ];
 
@@ -91,15 +89,8 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
     setIndex((prev) => (prev + 1) % slides.length);
   };
 
-  const carouselLabel =
-    locale === "uk" ? "Обрані фотографії" : "Featured photographs";
-  const pauseLabel = paused
-    ? locale === "uk"
-      ? "Відтворити слайд-шоу"
-      : "Play slideshow"
-    : locale === "uk"
-      ? "Призупинити слайд-шоу"
-      : "Pause slideshow";
+  const carouselLabel = t("label");
+  const pauseLabel = paused ? t("play") : t("pause");
 
   return (
     <section
@@ -176,7 +167,7 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={styles.controlBtn}
-          aria-label={labels.previous}
+          aria-label={t("previous")}
           onClick={() => {
             setPaused(true);
             goPrev();
@@ -191,9 +182,7 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
               key={slide.baseName}
               type="button"
               className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
-              aria-label={
-                locale === "uk" ? `Слайд ${i + 1}` : `Slide ${i + 1}`
-              }
+              aria-label={t("slide", { number: i + 1 })}
               aria-current={i === index ? "true" : undefined}
               onClick={() => {
                 setPaused(true);
@@ -207,7 +196,7 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={styles.controlBtn}
-          aria-label={labels.next}
+          aria-label={t("next")}
           onClick={() => {
             setPaused(true);
             goNext();

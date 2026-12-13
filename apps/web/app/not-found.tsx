@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { NotFoundView } from "../components/NotFoundView";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
-import { copy } from "../content/site";
+import { messages } from "../content/site";
 
 export const metadata: Metadata = {
   title: "404 — Page not found | Lana Fox",
@@ -9,17 +11,17 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
+  setRequestLocale("en");
   return (
-    <>
+    <NextIntlClientProvider locale="en" messages={messages.en}>
       <a className="skipLink" href="#main-content">
-        {copy.en.skip}
+        {messages.en.Site.skip}
       </a>
       <SiteHeader locale="en" />
       <main id="main-content">
         <NotFoundView />
       </main>
       <SiteFooter locale="en" />
-    </>
+    </NextIntlClientProvider>
   );
 }
-

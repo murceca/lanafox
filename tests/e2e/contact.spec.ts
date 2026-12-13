@@ -21,7 +21,7 @@ test.describe("Contact form and local loopback test inbox", () => {
     const statusBox = page.getByRole("status");
     await expect(statusBox).toContainText("Thank you for your message!");
     await expect(statusBox).toContainText(
-      "We will reach you as soon as possible.",
+      "We will get back to you as soon as possible.",
     );
 
     const inboxRes = await request.get("http://localhost:7071/__test/inbox");

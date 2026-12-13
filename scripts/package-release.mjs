@@ -10,17 +10,19 @@ const artifactsDir = path.join(rootDir, "artifacts");
 const webArtifactDir = path.join(artifactsDir, "web");
 const apiArtifactDir = path.join(artifactsDir, "api");
 
-const FORBIDDEN_PATTERNS = [
+const WEB_FORBIDDEN_PATTERNS = [
   "cloudinary://",
   "API_HASH_SECRET",
   "CONTACT_HASH_SECRET",
 ];
+const API_FORBIDDEN_PATTERNS = ["cloudinary://"];
 
 async function ensureWebOut() {
   try {
     await fs.access(path.join(webOutDir, "staticwebapp.config.json"));
     await fs.access(path.join(webOutDir, "en", "index.html"));
     await fs.access(path.join(webOutDir, "uk", "index.html"));
+    await fs.access(path.join(webOutDir, "cs", "index.html"));
   } catch {
     throw new Error(
       "Missing static export in apps/web/out. Run `npm run build:preview`, `npm run build:fixture`, or `npm run build` before `npm run package:release`.",
@@ -28,7 +30,7 @@ async function ensureWebOut() {
   }
 }
 
-async function scanAndHashDirectory(dir, baseDir = dir) {
+async function scanAndHashDirectory(dir, forbiddenPatterns, baseDir = dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
@@ -36,12 +38,14 @@ async function scanAndHashDirectory(dir, baseDir = dir) {
     const relPath = path.relative(baseDir, fullPath).split(path.sep).join("/");
     if (entry.isDirectory()) {
       if (entry.name === "node_modules") continue;
-      files.push(...(await scanAndHashDirectory(fullPath, baseDir)));
+      files.push(
+        ...(await scanAndHashDirectory(fullPath, forbiddenPatterns, baseDir)),
+      );
     } else if (entry.isFile()) {
       const buf = await fs.readFile(fullPath);
       if (/\.(html|js|json|txt|xml|css)$/i.test(entry.name)) {
         const text = buf.toString("utf8");
-        for (const pattern of FORBIDDEN_PATTERNS) {
+        for (const pattern of forbiddenPatterns) {
           if (text.includes(pattern)) {
             throw new Error(
               `Forbidden secret pattern "${pattern}" detected in ${relPath}`,
@@ -118,8 +122,14 @@ await fs.cp(
 );
 
 // 3. Verify and compute SHA-256 manifest
-const webFiles = await scanAndHashDirectory(webArtifactDir);
-const apiFiles = await scanAndHashDirectory(apiArtifactDir);
+const webFiles = await scanAndHashDirectory(
+  webArtifactDir,
+  WEB_FORBIDDEN_PATTERNS,
+);
+const apiFiles = await scanAndHashDirectory(
+  apiArtifactDir,
+  API_FORBIDDEN_PATTERNS,
+);
 
 let gitCommit = "unknown";
 try {

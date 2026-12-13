@@ -156,6 +156,54 @@ test.describe("Bilingual content parity and SEO metadata", () => {
     await expect(page.locator("article")).not.toContainText("Local previews");
   });
 
+  test("renders complete Czech home page and switches locales while preserving slug", async ({
+    page,
+  }) => {
+    await page.goto("/cs/");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "cs");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Lana Fox Fotografka",
+      }),
+    ).toBeVisible();
+    await expect(page.locator("#block-about")).toContainText(
+      "digitální zrcadlovku Nikon",
+    );
+    await expect(page.locator("#block-about")).toContainText("Vaše fotografka,");
+    await expect(
+      page.locator("#block-about a[href='/cs/contact/']"),
+    ).toBeVisible();
+    await expect(
+      page.locator("#block-about a[href='/cs/portfolio/']"),
+    ).toBeVisible();
+
+    await expect(
+      page.getByText("PORTRÉTNÍ FOTOGRAFIE", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("RETUŠ FOTOGRAFIÍ", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        name: "Děkuji, Svitlano, za fantastické focení!",
+      }),
+    ).toBeVisible();
+
+    await page.goto("/cs/privacy-policy/");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Zásady ochrany osobních údajů",
+      }),
+    ).toBeVisible();
+    await expect(page.locator("article section")).toHaveCount(6);
+
+    await page.locator("header a[href='/en/privacy-policy/']").first().click();
+    await expect(page).toHaveURL(/\/en\/privacy-policy\/$/);
+  });
+
   test("renders substantive Terms & Conditions and emits valid canonical, hreflang, sitemap, and robots", async ({
     page,
     request,
@@ -180,6 +228,9 @@ test.describe("Bilingual content parity and SEO metadata", () => {
       page.locator("link[rel='alternate'][hreflang='uk']"),
     ).toHaveAttribute("href", "https://lanafox.eu/uk/terms-and-conditions/");
     await expect(
+      page.locator("link[rel='alternate'][hreflang='cs']"),
+    ).toHaveAttribute("href", "https://lanafox.eu/cs/terms-and-conditions/");
+    await expect(
       page.locator("link[rel='alternate'][hreflang='x-default']"),
     ).toHaveAttribute("href", "https://lanafox.eu/en/terms-and-conditions/");
 
@@ -188,6 +239,7 @@ test.describe("Bilingual content parity and SEO metadata", () => {
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("https://lanafox.eu/en/portfolio/");
     expect(sitemapXml).toContain("https://lanafox.eu/uk/portfolio/");
+    expect(sitemapXml).toContain("https://lanafox.eu/cs/portfolio/");
 
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);

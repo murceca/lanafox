@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   PortfolioGallery,
   type GalleryItem,
 } from "../../../components/PortfolioGallery";
 import styles from "../../../components/PortfolioGallery.module.css";
-import { copy } from "../../../content/site";
 import { loadPhotos, photoUrl } from "../../../lib/photos";
 import { assertLocale } from "../../../lib/route-locale";
 import { metadataFor } from "../../../lib/seo";
@@ -25,6 +25,8 @@ export default async function PortfolioPage({
 }) {
   const { locale: rawLocale } = await params;
   const locale = assertLocale(rawLocale);
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Site" });
   const photos = await loadPhotos();
 
   const items: GalleryItem[] = photos.map((photo) => {
@@ -51,8 +53,8 @@ export default async function PortfolioPage({
 
   return (
     <section className={styles.section}>
-      <h1 className={styles.heading}>{copy[locale].portfolio}</h1>
-      <PortfolioGallery items={items} locale={locale} />
+      <h1 className={styles.heading}>{t("portfolio")}</h1>
+      <PortfolioGallery items={items} />
     </section>
   );
 }

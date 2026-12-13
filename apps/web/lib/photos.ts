@@ -1,3 +1,4 @@
+import { locales } from "@lanafox/contracts";
 import fixtures from "../content/photos.fixture.json";
 import curated from "../content/photos.production.json";
 
@@ -5,8 +6,8 @@ export interface Photo {
   publicId: string;
   width: number;
   height: number;
-  alt: { en: string; uk: string };
-  caption: { en: string; uk: string };
+  alt: { en: string; uk: string; cs: string };
+  caption: { en: string; uk: string; cs: string };
   collection: string;
   order: number;
   published: boolean;
@@ -58,7 +59,7 @@ export function validatePhotos(input: unknown): Photo[] {
         !p.collection
       )
         throw new Error("Invalid photo metadata");
-      for (const locale of ["en", "uk"] as const)
+      for (const locale of locales)
         if (
           typeof p.alt?.[locale] !== "string" ||
           !p.alt[locale].trim() ||
