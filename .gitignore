@@ -79,3 +79,4 @@ local.settings.json
 *.tfvars.json
 /artifacts/
 /apps/web/public/optimized/
+/apps/api/src/chat/rag/faq-index.json

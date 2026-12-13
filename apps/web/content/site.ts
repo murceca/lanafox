@@ -1,17 +1,11 @@
-import { locales, slugs, type Locale, type Slug } from "@lanafox/contracts";
-import csMessages from "../messages/cs.json";
-import enMessages from "../messages/en.json";
-import ukMessages from "../messages/uk.json";
+import {
+  locales,
+  slugs,
+  type Locale,
+  type Slug,
+} from "@lanafox/contracts/constants";
 
 export { locales, slugs, type Locale, type Slug };
-
-export type Messages = typeof enMessages;
-
-export const messages = {
-  en: enMessages,
-  uk: ukMessages,
-  cs: csMessages,
-} as const satisfies Record<Locale, Messages>;
 
 export const localeSwitcherOrder: readonly {
   locale: Locale;

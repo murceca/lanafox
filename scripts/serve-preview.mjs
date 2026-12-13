@@ -39,7 +39,7 @@ createServer(async (req, res) => {
     const pathname = decodeURIComponent(url.pathname);
 
     const resolved = path.resolve(outDir, `.${pathname}`);
-    if (!resolved.startsWith(outDir)) {
+    if (resolved !== outDir && !resolved.startsWith(`${outDir}${path.sep}`)) {
       res.writeHead(400, baseHeaders);
       res.end();
       return;

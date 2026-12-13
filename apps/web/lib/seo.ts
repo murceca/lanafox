@@ -1,4 +1,5 @@
-import { href, locales, messages, slugs, type Locale, type Slug } from "../content/site";
+import { messages } from "../content/messages";
+import { href, locales, slugs, type Locale, type Slug } from "../content/site";
 
 const openGraphLocales: Record<Locale, string> = {
   en: "en_GB",

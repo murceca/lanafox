@@ -1,4 +1,4 @@
-import { locales } from "@lanafox/contracts";
+import { locales } from "@lanafox/contracts/constants";
 import fixtures from "../content/photos.fixture.json";
 import curated from "../content/photos.production.json";
 

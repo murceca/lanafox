@@ -120,5 +120,40 @@
         "answer": "Photographs on this website may not be reproduced, distributed, sold, or used commercially without permission. If you would like to ask about licensing or usage rights, please write to contact@lanafox.eu."
       }
     }
+  },
+  "Chat": {
+    "openLabel": "Open Lana Fox assistant",
+    "closeLabel": "Close assistant",
+    "buttonText": "Assistant",
+    "title": "Lana Fox Assistant",
+    "subtitle": "Prague photography FAQ, availability & inquiries",
+    "welcome": "Hi! I can answer photography FAQs, check open Prague dates, prepare a tentative booking request, or draft a message to Lana.",
+    "quickFaq": "RAW files & delivery",
+    "quickFaqPrompt": "How long does editing take and do you provide RAW files?",
+    "quickAvailability": "Check open slots",
+    "quickAvailabilityPrompt": "What open slots are available in Prague?",
+    "quickContact": "Send a message",
+    "quickContactPrompt": "I would like to send a contact message to Lana.",
+    "inputLabel": "Message the assistant",
+    "inputPlaceholder": "Ask about shoots, Prague dates, or contact Lana…",
+    "send": "Send",
+    "sending": "Thinking…",
+    "newChat": "New chat",
+    "slotsTitle": "Open slots (Europe/Prague)",
+    "bookingConfirmTitle": "Confirm tentative booking",
+    "contactConfirmTitle": "Confirm contact message",
+    "confirmBtn": "Confirm",
+    "cancelBtn": "Cancel",
+    "tentativeNote": "Tentative hold only — Lana confirms details and deposit directly.",
+    "errorGeneric": "Could not reach the assistant. Please try again or email contact@lanafox.eu.",
+    "errorRateLimit": "Hourly chat limit reached. Please try again later or email contact@lanafox.eu.",
+    "errorTurnLimit": "Conversation limit reached. Start a new chat or email contact@lanafox.eu.",
+    "fieldSlot": "Slot",
+    "fieldShootType": "Shoot type",
+    "fieldLocation": "Location",
+    "fieldName": "Name",
+    "fieldEmail": "Email",
+    "fieldNotes": "Notes",
+    "fieldMessage": "Message"
   }
 }

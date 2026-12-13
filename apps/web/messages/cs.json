@@ -120,5 +120,40 @@
         "answer": "Fotografie na tomto webu nesmějí být bez svolení reprodukovány, šířeny, prodávány ani komerčně využívány. Pokud máte zájem o licenci nebo svolení k použití, napište prosím na contact@lanafox.eu."
       }
     }
+  },
+  "Chat": {
+    "openLabel": "Otevřít asistenta Lana Fox",
+    "closeLabel": "Zavřít asistenta",
+    "buttonText": "Asistent",
+    "title": "Asistent Lana Fox",
+    "subtitle": "Dotazy k focení v Praze, volné termíny a zprávy",
+    "welcome": "Ahoj! Mohu odpovědět na dotazy k focení, ověřit volné termíny v Praze, připravit předběžnou rezervaci nebo odeslat zprávu Svitlaně.",
+    "quickFaq": "RAW soubory a dodání",
+    "quickFaqPrompt": "Jak dlouho trvá úprava a poskytujete soubory RAW?",
+    "quickAvailability": "Volné termíny",
+    "quickAvailabilityPrompt": "Jaké máte volné termíny v Praze?",
+    "quickContact": "Poslat zprávu",
+    "quickContactPrompt": "Chci poslat zprávu pro Svitlanu.",
+    "inputLabel": "Zpráva pro asistenta",
+    "inputPlaceholder": "Zeptejte se na focení, volné termíny nebo napište…",
+    "send": "Odeslat",
+    "sending": "Přemýšlím…",
+    "newChat": "Nový chat",
+    "slotsTitle": "Volné termíny (Europe/Prague)",
+    "bookingConfirmTitle": "Potvrďte předběžnou rezervaci",
+    "contactConfirmTitle": "Potvrďte odeslání zprávy",
+    "confirmBtn": "Potvrdit",
+    "cancelBtn": "Zrušit",
+    "tentativeNote": "Pouze předběžná rezervace — Svitlana potvrdí detaily a zálohu přímo.",
+    "errorGeneric": "Asistenta se nepodařilo kontaktovat. Zkuste to znovu nebo napište na contact@lanafox.eu.",
+    "errorRateLimit": "Byl dosažen hodinový limit chatu. Zkuste to později nebo napište na contact@lanafox.eu.",
+    "errorTurnLimit": "Byl dosažen limit zpráv v této konverzaci. Začněte nový chat nebo napište na contact@lanafox.eu.",
+    "fieldSlot": "Termín",
+    "fieldShootType": "Typ focení",
+    "fieldLocation": "Lokalita",
+    "fieldName": "Jméno",
+    "fieldEmail": "E-mail",
+    "fieldNotes": "Poznámky",
+    "fieldMessage": "Zpráva"
   }
 }

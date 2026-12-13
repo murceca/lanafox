@@ -61,7 +61,14 @@ async function scanSecrets(dir) {
       if (
         text.includes("cloudinary://") ||
         text.includes("API_HASH_SECRET") ||
-        text.includes("CONTACT_HASH_SECRET")
+        text.includes("CONTACT_HASH_SECRET") ||
+        text.includes("GOOGLE_API_KEY") ||
+        text.includes("OPENAI_API_KEY") ||
+        text.includes("MS_CLIENT_SECRET") ||
+        text.includes("MS_REFRESH_TOKEN") ||
+        text.includes("CHAT_TOKEN_ENCRYPTION_KEY") ||
+        text.includes("AIzaSy") ||
+        text.includes("sk-proj-")
       ) {
         throw new Error(`Forbidden secret pattern detected in ${entry.name}`);
       }
