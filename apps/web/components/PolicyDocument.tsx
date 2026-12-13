@@ -1,5 +1,6 @@
+import { useTranslations } from "next-intl";
 import policies from "../content/policies.json";
-import { copy, type Locale } from "../content/site";
+import type { Locale } from "../content/site";
 import styles from "./PolicyDocument.module.css";
 
 type PolicyKind = "privacy-policy" | "terms-and-conditions";
@@ -12,8 +13,8 @@ export function PolicyDocument({
   locale: Locale;
   kind: PolicyKind;
 }) {
-  const t = copy[locale];
-  const title = kind === "privacy-policy" ? t.privacy : t.terms;
+  const t = useTranslations("Site");
+  const title = kind === "privacy-policy" ? t("privacy") : t("terms");
   const sections = policies[locale][kind] as unknown as PolicySection[];
 
   return (

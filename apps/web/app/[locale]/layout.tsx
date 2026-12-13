@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HtmlLangSync } from "../../components/HtmlLangSync";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
-import { copy, locales } from "../../content/site";
+import { locales, messages } from "../../content/site";
 import { assertLocale } from "../../lib/route-locale";
 
 export const dynamicParams = false;
@@ -19,18 +21,18 @@ export default async function LocalizedLayout({
 }) {
   const { locale: rawLocale } = await params;
   const locale = assertLocale(rawLocale);
-  const t = copy[locale];
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Site" });
 
   return (
-    <>
+    <NextIntlClientProvider locale={locale} messages={messages[locale]}>
       <HtmlLangSync locale={locale} />
       <a className="skipLink" href="#main-content">
-        {t.skip}
+        {t("skip")}
       </a>
       <SiteHeader locale={locale} />
       <main id="main-content">{children}</main>
       <SiteFooter locale={locale} />
-    </>
+    </NextIntlClientProvider>
   );
 }
-

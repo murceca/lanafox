@@ -1,4 +1,10 @@
-import { copy, href, locales, slugs, type Locale, type Slug } from "../content/site";
+import { href, locales, messages, slugs, type Locale, type Slug } from "../content/site";
+
+const openGraphLocales: Record<Locale, string> = {
+  en: "en_GB",
+  uk: "uk_UA",
+  cs: "cs_CZ",
+};
 
 export interface PageMetadata {
   title: string;
@@ -44,7 +50,7 @@ export function publicOrigin() {
 }
 
 export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
-  const t = copy[locale];
+  const t = messages[locale].Site;
   const label =
     slug === "portfolio"
       ? t.portfolio
@@ -77,7 +83,7 @@ export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
       description,
       url: origin + href(locale, slug),
       siteName: "Lana Fox",
-      locale: locale === "uk" ? "uk_UA" : locale === "cs" ? "cs_CZ" : "en_GB",
+      locale: openGraphLocales[locale],
       type: "website",
       images: [
         {

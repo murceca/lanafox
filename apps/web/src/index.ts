@@ -1,10 +1,11 @@
 export {
-  copy,
   href,
   locales,
+  messages,
   site,
   slugs,
   type Locale,
+  type Messages,
   type Slug,
 } from "../content/site";
 export {

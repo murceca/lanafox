@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { contactSchema } from "@lanafox/contracts";
-import { copy, site, type Locale } from "../content/site";
+import { site, type Locale } from "../content/site";
 import { apiUrl } from "../lib/api";
 import styles from "./ContactForm.module.css";
 
@@ -14,7 +15,7 @@ function createDraftId(): string {
 }
 
 export function ContactForm({ locale }: { locale: Locale }) {
-  const t = copy[locale];
+  const t = useTranslations("Contact");
   const endpoint = apiUrl("/api/contact");
 
   const [name, setName] = useState("");
@@ -76,18 +77,12 @@ export function ContactForm({ locale }: { locale: Locale }) {
   return (
     <div className={styles.heroBackdrop}>
       <div className={styles.card}>
-        <h1 className={styles.heading}>{t.contact}</h1>
+        <h1 className={styles.heading}>{t("heading")}</h1>
 
         {status === "success" ? (
           <div className={styles.alertSuccess} role="status">
-            <p className={styles.alertTitle}>{t.success}</p>
-            <p>
-              {locale === "uk"
-                ? "Ми зв’яжемося з Вами якомога швидше."
-                : locale === "cs"
-                  ? "Ozveme se Vám co nejdříve."
-                  : "We will get back to you as soon as possible."}
-            </p>
+            <p className={styles.alertTitle}>{t("successTitle")}</p>
+            <p>{t("successBody")}</p>
             <button
               type="button"
               className={styles.resetBtn}
@@ -100,18 +95,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 setStatus("idle");
               }}
             >
-              {locale === "uk"
-                ? "Надіслати ще одне повідомлення"
-                : locale === "cs"
-                  ? "Odeslat další zprávu"
-                  : "Send another message"}
+              {t("sendAnother")}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} aria-busy={status === "pending"}>
             <div className={styles.fieldGroup}>
               <label className={styles.label} htmlFor="contact-name">
-                {t.name}
+                {t("name")}
               </label>
               <input
                 id="contact-name"
@@ -129,7 +120,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
             <div className={styles.fieldGroup}>
               <label className={styles.label} htmlFor="contact-email">
-                {t.email}
+                {t("email")}
               </label>
               <input
                 id="contact-email"
@@ -146,7 +137,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
             <div className={styles.fieldGroup}>
               <label className={styles.label} htmlFor="contact-message">
-                {t.message}
+                {t("message")}
               </label>
               <textarea
                 id="contact-message"
@@ -179,12 +170,12 @@ export function ContactForm({ locale }: { locale: Locale }) {
               className={styles.submitBtn}
               disabled={status === "pending"}
             >
-              {status === "pending" ? t.pending : t.send}
+              {status === "pending" ? t("pending") : t("send")}
             </button>
 
             {status === "error" && (
               <div className={styles.alertError} role="alert">
-                {t.error}{" "}
+                {t("error")}{" "}
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </div>
             )}

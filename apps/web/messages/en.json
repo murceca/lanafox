@@ -1,0 +1,75 @@
+{
+  "Site": {
+    "navAbout": "About me",
+    "navPortfolio": "Portfolio",
+    "navContact": "Contact",
+    "photography": "Photography",
+    "intro": "Hey there! My name is Svitlana, and I’m a photographer passionate about photography, music, and programming.",
+    "portfolio": "Portfolio",
+    "contact": "Get in touch!",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "skip": "Skip to content",
+    "menuLabel": "Navigation menu",
+    "primaryNav": "Primary navigation",
+    "siteLanguage": "Site language"
+  },
+  "Carousel": {
+    "label": "Featured photographs",
+    "play": "Play slideshow",
+    "pause": "Pause slideshow",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "slide": "Slide {number}",
+    "alt1": "Golden autumn landscape",
+    "alt2": "Autumn path with fallen leaves",
+    "alt3": "Elegant hotel interior"
+  },
+  "Home": {
+    "aboutPhotoAlt": "Svitlana Hryshchuk",
+    "aboutHeading": "Lana Fox Photographer",
+    "bioP1": "Hey there! My name is Svitlana, and I'm a photographer.",
+    "bioP2": "I'm passionate about photography, music, and programming. In my work, I use a Nikon DSLR camera, which helps me capture high-quality photos. I also pay close attention to post-processing techniques, so you can be sure I'll bring even more life, color, and style to your photo album! I would be happy to help you capture the wonderful moments of your life.",
+    "bioP3": "If you have any questions or would like to book a photoshoot, feel free to <contact>contact me</contact>.",
+    "bioP4": "Thank you for taking the time to explore my website and <portfolio>portfolio</portfolio>. I look forward to meeting you soon!",
+    "footerText": "Your photographer,",
+    "footerName": "Lana Fox",
+    "servicesHeading": "SERVICES",
+    "services": {
+      "portrait": "PORTRAIT PHOTOGRAPHY",
+      "landscape": "LANDSCAPE PHOTOGRAPHY",
+      "product": "PRODUCT PHOTOGRAPHY",
+      "event": "EVENT PHOTOGRAPHY",
+      "wedding": "WEDDING PHOTOGRAPHY",
+      "lifestyle": "LIFESTYLE PHOTOGRAPHY",
+      "fashion": "FASHION PHOTOGRAPHY",
+      "editing": "PHOTO RETOUCHING"
+    },
+    "testimonialsHeading": "REVIEWS",
+    "testimonial1PhotoAlt": "Maryna",
+    "testimonial1Title": "Thank you, Svitlana, for a fantastic photoshoot!",
+    "testimonial1P1": "Svitlana, I'm truly grateful for your wonderful work and dedication. You're always such a kind and positive person.",
+    "testimonial1P2": "I'm usually shy and feel a bit uncomfortable during photoshoots, but with you it was a completely different experience. I was able to relax and genuinely have fun.",
+    "testimonial1P3": "As a result, we created a set of truly incredible photos! I want to look at them again and again :) Some of them revealed new sides of me over time, and I love them even more now. In the photos, I'm always real, and that's what I truly appreciate.",
+    "testimonial1Footer": "I look forward to working with you again!",
+    "testimonial1Name": "Maryna"
+  },
+  "Portfolio": {
+    "empty": "The gallery is being curated.",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo"
+  },
+  "Contact": {
+    "heading": "Get in touch!",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Message",
+    "send": "Send message",
+    "pending": "Sending…",
+    "successTitle": "Thank you for your message!",
+    "successBody": "We will get back to you as soon as possible.",
+    "sendAnother": "Send another message",
+    "error": "We could not process your request. Please try again or email us:"
+  }
+}

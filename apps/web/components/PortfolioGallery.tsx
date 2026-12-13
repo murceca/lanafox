@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { copy, type Locale } from "../content/site";
+import { useTranslations } from "next-intl";
 import styles from "./PortfolioGallery.module.css";
 
 export interface GalleryItem {
@@ -15,14 +15,8 @@ export interface GalleryItem {
   fullSrc: string;
 }
 
-export function PortfolioGallery({
-  items,
-  locale,
-}: {
-  items: GalleryItem[];
-  locale: Locale;
-}) {
-  const t = copy[locale];
+export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
+  const t = useTranslations("Portfolio");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -94,7 +88,7 @@ export function PortfolioGallery({
   }, [activeIndex, closeLightbox, showNext, showPrev]);
 
   if (!items.length) {
-    return <p className={styles.emptyState}>{t.empty}</p>;
+    return <p className={styles.emptyState}>{t("empty")}</p>;
   }
 
   const activeItem = activeIndex !== null ? items[activeIndex] : undefined;
@@ -166,7 +160,7 @@ export function PortfolioGallery({
                 className={styles.lightboxBtn}
                 onClick={closeLightbox}
               >
-                {t.close}
+                {t("close")}
               </button>
             </div>
 
@@ -175,7 +169,7 @@ export function PortfolioGallery({
                 ref={prevBtnRef}
                 type="button"
                 className={styles.lightboxBtn}
-                aria-label={t.previous}
+                aria-label={t("previous")}
                 onClick={showPrev}
               >
                 ‹
@@ -198,7 +192,7 @@ export function PortfolioGallery({
                 ref={nextBtnRef}
                 type="button"
                 className={styles.lightboxBtn}
-                aria-label={t.next}
+                aria-label={t("next")}
                 onClick={showNext}
               >
                 ›
