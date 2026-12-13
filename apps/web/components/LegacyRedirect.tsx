@@ -23,7 +23,9 @@ export function LegacyRedirect({ slug }: { slug: Slug }) {
 
   return (
     <div style={{ maxWidth: 640, margin: "4rem auto", padding: "0 1.5rem", textAlign: "center" }}>
-      <meta httpEquiv="refresh" content={`0;url=${defaultTarget}`} />
+      <noscript>
+        <meta httpEquiv="refresh" content={`0;url=${defaultTarget}`} />
+      </noscript>
       <p>
         Redirecting to <a href={defaultTarget}>{defaultTarget}</a> ·{" "}
         <a href={targets.uk} lang="uk">

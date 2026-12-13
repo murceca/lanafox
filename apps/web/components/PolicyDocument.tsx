@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import policies from "../content/policies.json";
 import type { Locale } from "../content/site";
 import styles from "./PolicyDocument.module.css";
@@ -6,14 +6,14 @@ import styles from "./PolicyDocument.module.css";
 type PolicyKind = "privacy-policy" | "terms-and-conditions";
 type PolicySection = [string, string[]];
 
-export function PolicyDocument({
+export async function PolicyDocument({
   locale,
   kind,
 }: {
   locale: Locale;
   kind: PolicyKind;
 }) {
-  const t = useTranslations("Site");
+  const t = await getTranslations({ locale, namespace: "Site" });
   const title = kind === "privacy-policy" ? t("privacy") : t("terms");
   const sections = policies[locale][kind] as unknown as PolicySection[];
 

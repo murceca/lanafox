@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { href, type Locale } from "../content/site";
 import {
   getImageDimensions,
@@ -8,8 +8,8 @@ import {
 import { HeroCarousel } from "./HeroCarousel";
 import styles from "./HomePageContent.module.css";
 
-export function HomePageContent({ locale }: { locale: Locale }) {
-  const t = useTranslations("Home");
+export async function HomePageContent({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home" });
   const [svetaW, svetaH] = getImageDimensions("/images/photo-of-sveta.jpg");
   const [marynaW, marynaH] = getImageDimensions(
     "/images/photos/testimonials/maryna.jpg",
