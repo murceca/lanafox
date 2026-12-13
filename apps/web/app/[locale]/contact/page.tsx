@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { ContactFaq } from "../../../components/ContactFaq";
 import { ContactForm } from "../../../components/ContactForm";
 import { assertLocale } from "../../../lib/route-locale";
 import { metadataFor } from "../../../lib/seo";
@@ -21,5 +22,10 @@ export default async function ContactPage({
   const { locale: rawLocale } = await params;
   const locale = assertLocale(rawLocale);
   setRequestLocale(locale);
-  return <ContactForm locale={locale} />;
+  return (
+    <>
+      <ContactForm locale={locale} />
+      <ContactFaq locale={locale} />
+    </>
+  );
 }

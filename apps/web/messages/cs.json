@@ -71,5 +71,54 @@
     "successBody": "Ozveme se Vám co nejdříve.",
     "sendAnother": "Odeslat další zprávu",
     "error": "Váš požadavek se nepodařilo zpracovat. Zkuste to prosím znovu nebo nám napište:"
+  },
+  "Faq": {
+    "heading": "Často kladené dotazy",
+    "items": {
+      "services": {
+        "question": "Jaké typy fotografických služeb nabízíte?",
+        "answer": "Nabízím portrétní, krajinnou, produktovou, svatební, lifestyle a módní fotografii i fotografování událostí, včetně retuše fotografií z vašeho focení."
+      },
+      "location": {
+        "question": "Kde působíte a kde fotíte?",
+        "answer": "Působím v Praze a v současné době jsem k dispozici pro focení v Praze a po celé České republice."
+      },
+      "booking": {
+        "question": "Jak si mohu rezervovat focení a potvrzuje odeslání zprávy termín?",
+        "answer": "Můžete mě kontaktovat prostřednictvím kontaktního formuláře na této stránce, e-mailem na adrese contact@lanafox.eu nebo přes Instagram, Facebook či Threads. Abych mohla odpovědět rychleji, uveďte prosím preferovaný termín, typ focení, lokalitu a počet osob. Odeslání zprávy automaticky nepotvrzuje rezervaci, cenu ani dostupnost — všechny podrobnosti domlouváme přímo poté a web nezpracovává platby."
+      },
+      "responseTime": {
+        "question": "Jak rychle odpovídáte na dotazy?",
+        "answer": "Obvykle odpovídám do 24 hodin, často i dříve."
+      },
+      "leadTime": {
+        "question": "S jakým předstihem bych si měl/a focení rezervovat?",
+        "answer": "U svateb doporučuji ozvat se co nejdříve, abychom si zajistili váš termín. U ostatních typů focení záleží na aktuální dostupnosti — neváhejte mi napsat a ověřit volné termíny."
+      },
+      "pricingDeposit": {
+        "question": "Jak funguje cena a je vyžadována záloha?",
+        "answer": "Cena se domlouvá individuálně podle typu a rozsahu focení. Pro rezervaci termínu je vyžadována záloha a pronájem fotoateliéru (pokud je potřeba) se hradí zvlášť."
+      },
+      "reschedulingCancellation": {
+        "question": "Co se stane, když potřebuji focení přesunout, zrušit nebo když nevyjde počasí?",
+        "answer": "Pro přesunutí nebo zrušení focení je potřeba dát vědět alespoň 24 hodin předem; při kratší lhůtě je záloha nevratná. Pro svatby, větší události nebo rezervované ateliéry se konkrétní podmínky domlouvají při rezervaci. Pokud u venkovního focení nepřeje počasí, domluvíme se společně a focení přesuneme na jiný termín."
+      },
+      "deliveryRaw": {
+        "question": "Jak dlouho trvá úprava, jak fotografie obdržím a poskytujete soubory RAW?",
+        "answer": "Dodání trvá přibližně 1 týden u portrétního focení a 2–3 týdny u svateb. Hotové fotografie předávám prostřednictvím soukromého odkazu na cloudové úložiště. Soubory RAW (neupravené snímky) neposkytuji — společně můžeme domluvit, které fotografie chcete detailně vyretušovat, a na ostatní nejvydařenější snímky aplikuji základní úpravu."
+      },
+      "posingPrep": {
+        "question": "Před objektivem se stydím nebo jsem ještě nikdy na focení nebyl/a — pomůžete mi?",
+        "answer": "Samozřejmě! Nepotřebujete žádné zkušenosti s pózováním. Pomohu vám s pózami, postarám se, abyste se před fotoaparátem cítili uvolněně, a ráda poradím i s výběrem lokality a oblečení."
+      },
+      "languages": {
+        "question": "V jakých jazycích pracujete?",
+        "answer": "Komunikuji v angličtině, ukrajinštině a na základní úrovni v češtině."
+      },
+      "licensing": {
+        "question": "Mohu použít nebo licencovat fotografie z vašeho portfolia?",
+        "answer": "Fotografie na tomto webu nesmějí být bez svolení reprodukovány, šířeny, prodávány ani komerčně využívány. Pokud máte zájem o licenci nebo svolení k použití, napište prosím na contact@lanafox.eu."
+      }
+    }
   }
 }

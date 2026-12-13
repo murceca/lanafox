@@ -71,5 +71,54 @@
     "successBody": "We will get back to you as soon as possible.",
     "sendAnother": "Send another message",
     "error": "We could not process your request. Please try again or email us:"
+  },
+  "Faq": {
+    "heading": "Frequently Asked Questions",
+    "items": {
+      "services": {
+        "question": "What types of photography services do you offer?",
+        "answer": "I offer portrait, landscape, product, event, wedding, lifestyle, and fashion photography, including photo retouching for your photoshoot."
+      },
+      "location": {
+        "question": "Where are you based, and where do you shoot?",
+        "answer": "I am based in Prague and currently available for photoshoots in Prague and across the Czech Republic."
+      },
+      "booking": {
+        "question": "How do I book a photoshoot, and does sending a message confirm my date?",
+        "answer": "You can reach out through the contact form on this page, by email at contact@lanafox.eu, or via Instagram, Facebook, or Threads. To help me reply faster, please include your preferred date, type of shoot, location, and number of people. Sending a message does not automatically confirm a booking, price, or availability—all details are agreed directly afterward, and the website does not process payments."
+      },
+      "responseTime": {
+        "question": "How quickly do you respond to enquiries?",
+        "answer": "I usually reply within 24 hours, and often sooner."
+      },
+      "leadTime": {
+        "question": "How far in advance should I book?",
+        "answer": "For weddings, I recommend reaching out as early as possible to secure your date. For all other photoshoots, booking depends on current availability—feel free to message me to check open dates."
+      },
+      "pricingDeposit": {
+        "question": "How does pricing work, and is a deposit required?",
+        "answer": "Pricing is discussed individually based on the type and scope of your shoot. A deposit is required to secure your date, and studio rental fees (if a studio is needed) are paid separately."
+      },
+      "reschedulingCancellation": {
+        "question": "What happens if I need to reschedule, cancel, or if the weather is bad?",
+        "answer": "Rescheduling or cancellation requires at least 24 hours’ notice; with less than 24 hours’ notice, the deposit is non-refundable. For weddings, larger events, or booked studios, specific terms are agreed upon booking. For outdoor shoots, if bad weather interferes, we will discuss it together and reschedule your session."
+      },
+      "deliveryRaw": {
+        "question": "How long does editing take, how will I receive my photos, and do you provide RAW files?",
+        "answer": "Delivery takes about 1 week for portrait sessions and 2–3 weeks for weddings. Finished photos are delivered via a private cloud link. RAW (unedited) files are not provided—together we can discuss which photos you would like retouched in detail, and I also apply basic retouching to the rest of the best shots."
+      },
+      "posingPrep": {
+        "question": "I’m camera-shy or have never done a photoshoot before—will you help?",
+        "answer": "Of course! You don’t need any modeling experience. I will guide you with posing, help you feel relaxed in front of the camera, and assist with preparation ideas such as locations and outfits."
+      },
+      "languages": {
+        "question": "What languages do you work in?",
+        "answer": "I work in English, Ukrainian, and basic Czech."
+      },
+      "licensing": {
+        "question": "Can I use or license photos from your portfolio?",
+        "answer": "Photographs on this website may not be reproduced, distributed, sold, or used commercially without permission. If you would like to ask about licensing or usage rights, please write to contact@lanafox.eu."
+      }
+    }
   }
 }

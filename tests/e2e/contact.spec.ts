@@ -35,4 +35,58 @@ test.describe("Contact form and local loopback test inbox", () => {
     expect(match).toBeDefined();
     expect(match?.name).toBe("Iryna Test");
   });
+
+  test("renders localized FAQ accordion below the contact form on EN, UK, and CS pages", async ({
+    page,
+  }) => {
+    await page.goto("/en/contact/");
+
+    const faqSection = page.getByRole("region", {
+      name: "Frequently Asked Questions",
+    });
+    await expect(faqSection).toBeVisible();
+    await expect(faqSection.locator("details")).toHaveCount(11);
+
+    // Ensure FAQ appears visually below the contact form
+    const formBox = await page.locator("form").boundingBox();
+    const faqBox = await faqSection.boundingBox();
+    expect(formBox).not.toBeNull();
+    expect(faqBox).not.toBeNull();
+    expect(faqBox!.y).toBeGreaterThan(formBox!.y + formBox!.height);
+
+    // Expanding an item reveals its answer and clickable email link
+    const bookingSummary = faqSection.locator("summary", {
+      hasText: "How do I book a photoshoot",
+    });
+    await bookingSummary.click();
+    await expect(
+      faqSection.locator("a[href='mailto:contact@lanafox.eu']").first(),
+    ).toBeVisible();
+
+    // Ukrainian locale parity
+    await page.goto("/uk/contact/");
+    const ukFaqSection = page.getByRole("region", { name: "Часті запитання" });
+    await expect(ukFaqSection).toBeVisible();
+    await expect(ukFaqSection.locator("details")).toHaveCount(11);
+
+    const ukLocationSummary = ukFaqSection.locator("summary", {
+      hasText: "Де ви знаходитесь",
+    });
+    await ukLocationSummary.click();
+    await expect(ukFaqSection).toContainText("Празі й по всій Чехії");
+
+    // Czech locale parity
+    await page.goto("/cs/contact/");
+    const csFaqSection = page.getByRole("region", {
+      name: "Často kladené dotazy",
+    });
+    await expect(csFaqSection).toBeVisible();
+    await expect(csFaqSection.locator("details")).toHaveCount(11);
+
+    const csLocationSummary = csFaqSection.locator("summary", {
+      hasText: "Kde působíte",
+    });
+    await csLocationSummary.click();
+    await expect(csFaqSection).toContainText("v Praze a po celé České republice");
+  });
 });
