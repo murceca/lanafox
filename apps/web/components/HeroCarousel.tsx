@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ReactDOM from "react-dom";
-import home from "../content/home.json";
-import { copy, type Locale } from "../content/site";
+import { useTranslations } from "next-intl";
 import {
   getImageDimensions,
   optimizedImageSrcSet,
@@ -17,29 +16,29 @@ interface SlideItem {
   alt: string;
 }
 
-export function HeroCarousel({ locale }: { locale: Locale }) {
-  const t = home[locale];
-  const labels = copy[locale];
+export function HeroCarousel() {
+  const t = useTranslations("Carousel");
   const slides: SlideItem[] = [
     {
       src: "/images/carousel-images/pic2.jpeg",
       baseName: "carousel-pic2",
-      alt: t.carousel_alt_1,
+      alt: t("alt1"),
     },
     {
       src: "/images/carousel-images/pic3.jpeg",
       baseName: "carousel-pic3",
-      alt: t.carousel_alt_2,
+      alt: t("alt2"),
     },
     {
       src: "/images/carousel-images/pic1.jpeg",
       baseName: "carousel-pic1",
-      alt: t.carousel_alt_3,
+      alt: t("alt3"),
     },
   ];
 
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [loadedAll, setLoadedAll] = useState(false);
 
   ReactDOM.preload(slides[0]!.src, {
     as: "image",
@@ -67,25 +66,31 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const preloadTimer = window.setTimeout(() => {
+      setLoadedAll(true);
+    }, 2500);
     const id = window.setInterval(() => {
+      setLoadedAll(true);
       setIndex((prev) => (prev + 1) % slides.length);
     }, 6000);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearTimeout(preloadTimer);
+      window.clearInterval(id);
+    };
   }, [paused, slides.length]);
 
-  const goPrev = () =>
+  const goPrev = () => {
+    setLoadedAll(true);
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  const goNext = () => setIndex((prev) => (prev + 1) % slides.length);
+  };
+  const goNext = () => {
+    setLoadedAll(true);
+    setIndex((prev) => (prev + 1) % slides.length);
+  };
 
-  const carouselLabel =
-    locale === "uk" ? "Обрані фотографії" : "Featured photographs";
-  const pauseLabel = paused
-    ? locale === "uk"
-      ? "Відтворити слайд-шоу"
-      : "Play slideshow"
-    : locale === "uk"
-      ? "Призупинити слайд-шоу"
-      : "Pause slideshow";
+  const carouselLabel = t("label");
+  const pauseLabel = paused ? t("play") : t("pause");
 
   return (
     <section
@@ -108,6 +113,7 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
         {slides.map((slide, i) => {
           const [w, h] = getImageDimensions(slide.src);
           const active = i === index;
+          const shouldLoad = i === 0 || active || loadedAll;
           return (
             <figure
               key={slide.src}
@@ -117,25 +123,33 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
               <picture>
                 <source
                   type="image/avif"
-                  srcSet={optimizedImageSrcSet(
-                    slide.baseName,
-                    [640, 1080, 1600],
-                    "avif",
-                  )}
-                  sizes="100vw"
+                  srcSet={
+                    shouldLoad
+                      ? optimizedImageSrcSet(
+                          slide.baseName,
+                          [640, 1080, 1600],
+                          "avif",
+                        )
+                      : undefined
+                  }
+                  sizes={shouldLoad ? "100vw" : undefined}
                 />
                 <source
                   type="image/webp"
-                  srcSet={optimizedImageSrcSet(
-                    slide.baseName,
-                    [640, 1080, 1600],
-                    "webp",
-                  )}
-                  sizes="100vw"
+                  srcSet={
+                    shouldLoad
+                      ? optimizedImageSrcSet(
+                          slide.baseName,
+                          [640, 1080, 1600],
+                          "webp",
+                        )
+                      : undefined
+                  }
+                  sizes={shouldLoad ? "100vw" : undefined}
                 />
                 <img
                   className={styles.image}
-                  src={slide.src}
+                  src={shouldLoad ? slide.src : undefined}
                   alt={slide.alt}
                   width={w}
                   height={h}
@@ -153,7 +167,7 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={styles.controlBtn}
-          aria-label={labels.previous}
+          aria-label={t("previous")}
           onClick={() => {
             setPaused(true);
             goPrev();
@@ -168,12 +182,11 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
               key={slide.baseName}
               type="button"
               className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
-              aria-label={
-                locale === "uk" ? `Слайд ${i + 1}` : `Slide ${i + 1}`
-              }
+              aria-label={t("slide", { number: i + 1 })}
               aria-current={i === index ? "true" : undefined}
               onClick={() => {
                 setPaused(true);
+                setLoadedAll(true);
                 setIndex(i);
               }}
             />
@@ -183,7 +196,7 @@ export function HeroCarousel({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={styles.controlBtn}
-          aria-label={labels.next}
+          aria-label={t("next")}
           onClick={() => {
             setPaused(true);
             goNext();

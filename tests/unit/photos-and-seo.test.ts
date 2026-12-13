@@ -51,8 +51,8 @@ test("validatePhotos filters unpublished items, sorts by order, and guards metad
       publicId: "photos/b",
       width: 1000,
       height: 1500,
-      alt: { en: "Portrait B", uk: "Портрет Б" },
-      caption: { en: "", uk: "" },
+      alt: { en: "Portrait B", uk: "Портрет Б", cs: "Portrét B" },
+      caption: { en: "", uk: "", cs: "" },
       collection: "portfolio",
       order: 2,
       published: true,
@@ -61,8 +61,8 @@ test("validatePhotos filters unpublished items, sorts by order, and guards metad
       publicId: "photos/hidden",
       width: 1000,
       height: 1000,
-      alt: { en: "Hidden", uk: "Приховано" },
-      caption: { en: "", uk: "" },
+      alt: { en: "Hidden", uk: "Приховано", cs: "Skryto" },
+      caption: { en: "", uk: "", cs: "" },
       collection: "portfolio",
       order: 0,
       published: false,
@@ -71,8 +71,8 @@ test("validatePhotos filters unpublished items, sorts by order, and guards metad
       publicId: "photos/a",
       width: 1600,
       height: 1000,
-      alt: { en: "Landscape A", uk: "Пейзаж А" },
-      caption: { en: "", uk: "" },
+      alt: { en: "Landscape A", uk: "Пейзаж А", cs: "Krajina A" },
+      caption: { en: "", uk: "", cs: "" },
       collection: "portfolio",
       order: 1,
       published: true,
@@ -101,8 +101,8 @@ test("photoUrl reads NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME strictly from env and cap
       publicId: "photos/036_v0nptu",
       width: 3948,
       height: 2800,
-      alt: { en: "Reichstag", uk: "Рейхстаг" },
-      caption: { en: "", uk: "" },
+      alt: { en: "Reichstag", uk: "Рейхстаг", cs: "Říšský sněm" },
+      caption: { en: "", uk: "", cs: "" },
       collection: "portfolio",
       order: 0,
       published: true,
@@ -157,10 +157,8 @@ test("loadPhotos supports fixture (6), snapshot (36), and default snapshot modes
 
 test("SEO helpers emit canonical URLs, hreflang alternates, sitemap, and robots", () => {
   const prevOrigin = process.env.SITE_ORIGIN;
-  const prevDeploy = process.env.DEPLOY_ENV;
   try {
     delete process.env.SITE_ORIGIN;
-    delete process.env.DEPLOY_ENV;
 
     assert.equal(publicOrigin(), "https://lanafox.eu");
     process.env.SITE_ORIGIN = "https://lanafox.eu";
@@ -168,14 +166,16 @@ test("SEO helpers emit canonical URLs, hreflang alternates, sitemap, and robots"
     assert.equal(ukPortfolio.alternates.canonical, "https://lanafox.eu/uk/portfolio/");
     assert.equal(ukPortfolio.alternates.languages.en, "https://lanafox.eu/en/portfolio/");
     assert.equal(ukPortfolio.alternates.languages.uk, "https://lanafox.eu/uk/portfolio/");
+    assert.equal(ukPortfolio.alternates.languages.cs, "https://lanafox.eu/cs/portfolio/");
     assert.equal(ukPortfolio.alternates.languages["x-default"], "https://lanafox.eu/en/portfolio/");
-    assert.deepEqual(ukPortfolio.robots, { index: false, follow: false });
+    assert.deepEqual(ukPortfolio.robots, { index: true, follow: true });
 
-    process.env.DEPLOY_ENV = "production";
-    assert.deepEqual(metadataFor("en", "").robots, { index: true, follow: true });
+    const csPortfolio = metadataFor("cs", "portfolio");
+    assert.equal(csPortfolio.alternates.canonical, "https://lanafox.eu/cs/portfolio/");
+    assert.equal(csPortfolio.openGraph.locale, "cs_CZ");
 
     const sitemap = buildSitemap();
-    assert.equal(sitemap.length, 10);
+    assert.equal(sitemap.length, 15);
     assert.equal(buildRobots().sitemap, "https://lanafox.eu/sitemap.xml");
 
     process.env.SITE_ORIGIN = "http://insecure.example.com";
@@ -197,8 +197,6 @@ test("SEO helpers emit canonical URLs, hreflang alternates, sitemap, and robots"
   } finally {
     if (prevOrigin === undefined) delete process.env.SITE_ORIGIN;
     else process.env.SITE_ORIGIN = prevOrigin;
-    if (prevDeploy === undefined) delete process.env.DEPLOY_ENV;
-    else process.env.DEPLOY_ENV = prevDeploy;
   }
 });
 

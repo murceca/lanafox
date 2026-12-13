@@ -1,0 +1,124 @@
+{
+  "Site": {
+    "navAbout": "O mně",
+    "navPortfolio": "Portfolio",
+    "navContact": "Kontakt",
+    "photography": "Fotografie",
+    "intro": "Ahoj! Jmenuji se Svitlana a jsem fotografka, kterou baví fotografie, hudba a programování.",
+    "portfolio": "Portfolio",
+    "contact": "Napište mi!",
+    "privacy": "Zásady ochrany osobních údajů",
+    "terms": "Podmínky používání",
+    "skip": "Přejít na obsah",
+    "menuLabel": "Navigační menu",
+    "primaryNav": "Hlavní navigace",
+    "siteLanguage": "Jazyk webu"
+  },
+  "Carousel": {
+    "label": "Vybrané fotografie",
+    "play": "Spustit prezentaci",
+    "pause": "Pozastavit prezentaci",
+    "previous": "Předchozí fotografie",
+    "next": "Další fotografie",
+    "slide": "Snímek {number}",
+    "alt1": "Zlatý podzim v přírodě",
+    "alt2": "Podzimní alej se spadaným listím",
+    "alt3": "Elegantní interiér hotelu"
+  },
+  "Home": {
+    "aboutPhotoAlt": "Svitlana Hryshchuk",
+    "aboutHeading": "Lana Fox Fotografka",
+    "bioP1": "Ahoj! Jmenuji se Svitlana a jsem fotografka.",
+    "bioP2": "Baví mě fotografie, hudba a programování. Při své práci používám digitální zrcadlovku Nikon, která mi pomáhá vytvářet vysoce kvalitní snímky. Velkou pozornost věnuji také postprodukci a retuši, takže si můžete být jisti, že Vašemu fotoalbu dodám ještě více života, barev a stylu! Ráda Vám pomohu zachytit krásné okamžiky Vašeho života.",
+    "bioP3": "Pokud máte jakékoli dotazy nebo si chcete rezervovat focení, neváhejte mě <contact>kontaktovat</contact>.",
+    "bioP4": "Děkuji, že jste si našli čas prohlédnout si můj web a <portfolio>portfolio</portfolio>. Těším se na brzké setkání!",
+    "footerText": "Vaše fotografka,",
+    "footerName": "Lana Fox",
+    "servicesHeading": "SLUŽBY",
+    "services": {
+      "portrait": "PORTRÉTNÍ FOTOGRAFIE",
+      "landscape": "KRAJINNÁ FOTOGRAFIE",
+      "product": "PRODUKTOVÁ FOTOGRAFIE",
+      "event": "FOTOGRAFOVÁNÍ UDÁLOSTÍ",
+      "wedding": "SVATEBNÍ FOTOGRAFIE",
+      "lifestyle": "LIFESTYLE FOTOGRAFIE",
+      "fashion": "MÓDNÍ FOTOGRAFIE",
+      "editing": "RETUŠ FOTOGRAFIÍ"
+    },
+    "testimonialsHeading": "RECENZE",
+    "testimonial1PhotoAlt": "Maryna",
+    "testimonial1Title": "Děkuji, Svitlano, za fantastické focení!",
+    "testimonial1P1": "Svitlano, jsem Ti moc vděčná za Tvou úžasnou práci a nasazení. Jsi vždy tak milý a pozitivní člověk.",
+    "testimonial1P2": "Obvykle jsem stydlivá a při focení se cítím trochu nesvá, ale s Tebou to byla úplně jiná zkušenost. Dokázala jsem se uvolnit a opravdu si to užít.",
+    "testimonial1P3": "Výsledkem je série naprosto úžasných fotografií! Chci se na ně dívat znovu a znovu :) Některé z nich ve mně postupem času odhalily nové stránky a teď je mám ráda ještě víc. Na fotkách jsem vždy sama sebou, a toho si opravdu cením.",
+    "testimonial1Footer": "Těším se na další spolupráci!",
+    "testimonial1Name": "Maryna"
+  },
+  "Portfolio": {
+    "empty": "Galerie se připravuje.",
+    "close": "Zavřít",
+    "previous": "Předchozí fotografie",
+    "next": "Další fotografie"
+  },
+  "Contact": {
+    "heading": "Napište mi!",
+    "name": "Vaše jméno",
+    "email": "Váš e-mail",
+    "message": "Zpráva",
+    "send": "Odeslat zprávu",
+    "pending": "Odesílání…",
+    "successTitle": "Děkuji za Vaši zprávu!",
+    "successBody": "Ozveme se Vám co nejdříve.",
+    "sendAnother": "Odeslat další zprávu",
+    "error": "Váš požadavek se nepodařilo zpracovat. Zkuste to prosím znovu nebo nám napište:"
+  },
+  "Faq": {
+    "heading": "Často kladené dotazy",
+    "items": {
+      "services": {
+        "question": "Jaké typy fotografických služeb nabízíte?",
+        "answer": "Nabízím portrétní, krajinnou, produktovou, svatební, lifestyle a módní fotografii i fotografování událostí, včetně retuše fotografií z vašeho focení."
+      },
+      "location": {
+        "question": "Kde působíte a kde fotíte?",
+        "answer": "Působím v Praze a v současné době jsem k dispozici pro focení v Praze a po celé České republice."
+      },
+      "booking": {
+        "question": "Jak si mohu rezervovat focení a potvrzuje odeslání zprávy termín?",
+        "answer": "Můžete mě kontaktovat prostřednictvím kontaktního formuláře na této stránce, e-mailem na adrese contact@lanafox.eu nebo přes Instagram, Facebook či Threads. Abych mohla odpovědět rychleji, uveďte prosím preferovaný termín, typ focení, lokalitu a počet osob. Odeslání zprávy automaticky nepotvrzuje rezervaci, cenu ani dostupnost — všechny podrobnosti domlouváme přímo poté a web nezpracovává platby."
+      },
+      "responseTime": {
+        "question": "Jak rychle odpovídáte na dotazy?",
+        "answer": "Obvykle odpovídám do 24 hodin, často i dříve."
+      },
+      "leadTime": {
+        "question": "S jakým předstihem bych si měl/a focení rezervovat?",
+        "answer": "U svateb doporučuji ozvat se co nejdříve, abychom si zajistili váš termín. U ostatních typů focení záleží na aktuální dostupnosti — neváhejte mi napsat a ověřit volné termíny."
+      },
+      "pricingDeposit": {
+        "question": "Jak funguje cena a je vyžadována záloha?",
+        "answer": "Cena se domlouvá individuálně podle typu a rozsahu focení. Pro rezervaci termínu je vyžadována záloha a pronájem fotoateliéru (pokud je potřeba) se hradí zvlášť."
+      },
+      "reschedulingCancellation": {
+        "question": "Co se stane, když potřebuji focení přesunout, zrušit nebo když nevyjde počasí?",
+        "answer": "Pro přesunutí nebo zrušení focení je potřeba dát vědět alespoň 24 hodin předem; při kratší lhůtě je záloha nevratná. Pro svatby, větší události nebo rezervované ateliéry se konkrétní podmínky domlouvají při rezervaci. Pokud u venkovního focení nepřeje počasí, domluvíme se společně a focení přesuneme na jiný termín."
+      },
+      "deliveryRaw": {
+        "question": "Jak dlouho trvá úprava, jak fotografie obdržím a poskytujete soubory RAW?",
+        "answer": "Dodání trvá přibližně 1 týden u portrétního focení a 2–3 týdny u svateb. Hotové fotografie předávám prostřednictvím soukromého odkazu na cloudové úložiště. Soubory RAW (neupravené snímky) neposkytuji — společně můžeme domluvit, které fotografie chcete detailně vyretušovat, a na ostatní nejvydařenější snímky aplikuji základní úpravu."
+      },
+      "posingPrep": {
+        "question": "Před objektivem se stydím nebo jsem ještě nikdy na focení nebyl/a — pomůžete mi?",
+        "answer": "Samozřejmě! Nepotřebujete žádné zkušenosti s pózováním. Pomohu vám s pózami, postarám se, abyste se před fotoaparátem cítili uvolněně, a ráda poradím i s výběrem lokality a oblečení."
+      },
+      "languages": {
+        "question": "V jakých jazycích pracujete?",
+        "answer": "Komunikuji v angličtině, ukrajinštině a na základní úrovni v češtině."
+      },
+      "licensing": {
+        "question": "Mohu použít nebo licencovat fotografie z vašeho portfolia?",
+        "answer": "Fotografie na tomto webu nesmějí být bez svolení reprodukovány, šířeny, prodávány ani komerčně využívány. Pokud máte zájem o licenci nebo svolení k použití, napište prosím na contact@lanafox.eu."
+      }
+    }
+  }
+}

@@ -1,4 +1,10 @@
-import { copy, href, locales, slugs, type Locale, type Slug } from "../content/site";
+import { href, locales, messages, slugs, type Locale, type Slug } from "../content/site";
+
+const openGraphLocales: Record<Locale, string> = {
+  en: "en_GB",
+  uk: "uk_UA",
+  cs: "cs_CZ",
+};
 
 export interface PageMetadata {
   title: string;
@@ -9,6 +15,7 @@ export interface PageMetadata {
     languages: {
       en: string;
       uk: string;
+      cs: string;
       "x-default": string;
     };
   };
@@ -43,7 +50,7 @@ export function publicOrigin() {
 }
 
 export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
-  const t = copy[locale];
+  const t = messages[locale].Site;
   const label =
     slug === "portfolio"
       ? t.portfolio
@@ -67,6 +74,7 @@ export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
       languages: {
         en: origin + href("en", slug),
         uk: origin + href("uk", slug),
+        cs: origin + href("cs", slug),
         "x-default": origin + href("en", slug),
       },
     },
@@ -75,7 +83,7 @@ export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
       description,
       url: origin + href(locale, slug),
       siteName: "Lana Fox",
-      locale: locale === "uk" ? "uk_UA" : "en_GB",
+      locale: openGraphLocales[locale],
       type: "website",
       images: [
         {
@@ -85,10 +93,7 @@ export function metadataFor(locale: Locale, slug: Slug): PageMetadata {
         },
       ],
     },
-    robots:
-      process.env.DEPLOY_ENV === "production"
-        ? { index: true, follow: true }
-        : { index: false, follow: false },
+    robots: { index: true, follow: true },
   };
 }
 
@@ -101,6 +106,7 @@ export function buildSitemap() {
         languages: {
           en: origin + href("en", slug),
           uk: origin + href("uk", slug),
+          cs: origin + href("cs", slug),
           "x-default": origin + href("en", slug),
         },
       },

@@ -21,6 +21,10 @@ test("contactSchema parses, normalizes email lowercase, and trims valid payloads
     "Hello Svitlana, I would love to book a portrait session!",
   );
   assert.equal(parsed.locale, "en");
+  assert.equal(
+    contactSchema.parse({ ...validPayload, locale: "cs" }).locale,
+    "cs",
+  );
 });
 
 test("contactSchema rejects malformed or out-of-bounds fields", () => {

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { contactSchema } from "@lanafox/contracts";
-import { copy, site, type Locale } from "../content/site";
+import { site, type Locale } from "../content/site";
 import { apiUrl } from "../lib/api";
 import styles from "./ContactForm.module.css";
 
@@ -14,10 +15,8 @@ function createDraftId(): string {
 }
 
 export function ContactForm({ locale }: { locale: Locale }) {
-  const t = copy[locale];
+  const t = useTranslations("Contact");
   const endpoint = apiUrl("/api/contact");
-  const isLocalEndpoint =
-    endpoint.includes("localhost") || endpoint.includes("127.0.0.1");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,7 +26,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">(
     "idle",
   );
-  const [previewDelivery, setPreviewDelivery] = useState(false);
+
+  function updateDraftField(setter: (value: string) => void, value: string) {
+    setter(value);
+    if (status === "error") {
+      setSubmissionId(createDraftId());
+    }
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -56,15 +61,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
       });
 
       if (!res.ok) {
+        if (res.status === 409 || res.status === 429) {
+          setSubmissionId(createDraftId());
+        }
         setStatus("error");
         return;
       }
 
-      const body = (await res.json().catch(() => ({}))) as {
-        status?: string;
-        delivery?: string;
-      };
-      setPreviewDelivery(body.delivery === "preview" || isLocalEndpoint);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -74,42 +77,12 @@ export function ContactForm({ locale }: { locale: Locale }) {
   return (
     <div className={styles.heroBackdrop}>
       <div className={styles.card}>
-        <h1 className={styles.heading}>{t.contact}</h1>
-
-        {isLocalEndpoint && (
-          <div
-            className={styles.previewBanner}
-            data-testid="local-inbox-notice"
-          >
-            {locale === "uk" ? (
-              <>
-                <strong>Локальний режим перегляду:</strong> реальні електронні
-                листи не надсилаються. Повідомлення зберігаються лише у
-                тимчасовій локальній скриньці (
-                <code>http://localhost:7071/__test/inbox</code>).
-              </>
-            ) : (
-              <>
-                <strong>Local preview mode:</strong> no real email is sent.
-                Messages stay only in the temporary loopback test inbox (
-                <code>http://localhost:7071/__test/inbox</code>).
-              </>
-            )}
-          </div>
-        )}
+        <h1 className={styles.heading}>{t("heading")}</h1>
 
         {status === "success" ? (
           <div className={styles.alertSuccess} role="status">
-            <p className={styles.alertTitle}>{t.success}</p>
-            <p>
-              {previewDelivery
-                ? locale === "uk"
-                  ? "Запис збережено в локальній тестовій скриньці (лист не надсилався)."
-                  : "Recorded in the local preview test inbox (no email was sent)."
-                : locale === "uk"
-                  ? "Ми зв’яжемось із Вами якомога швидше."
-                  : "We will reach you as soon as possible."}
-            </p>
+            <p className={styles.alertTitle}>{t("successTitle")}</p>
+            <p>{t("successBody")}</p>
             <button
               type="button"
               className={styles.resetBtn}
@@ -122,14 +95,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 setStatus("idle");
               }}
             >
-              {locale === "uk" ? "Надіслати ще одне" : "Send another message"}
+              {t("sendAnother")}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} aria-busy={status === "pending"}>
             <div className={styles.fieldGroup}>
               <label className={styles.label} htmlFor="contact-name">
-                {t.name}
+                {t("name")}
               </label>
               <input
                 id="contact-name"
@@ -141,13 +114,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 maxLength={100}
                 autoComplete="name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => updateDraftField(setName, e.target.value)}
               />
             </div>
 
             <div className={styles.fieldGroup}>
               <label className={styles.label} htmlFor="contact-email">
-                {t.email}
+                {t("email")}
               </label>
               <input
                 id="contact-email"
@@ -158,13 +131,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 maxLength={254}
                 autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => updateDraftField(setEmail, e.target.value)}
               />
             </div>
 
             <div className={styles.fieldGroup}>
               <label className={styles.label} htmlFor="contact-message">
-                {t.message}
+                {t("message")}
               </label>
               <textarea
                 id="contact-message"
@@ -175,7 +148,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 minLength={10}
                 maxLength={5000}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => updateDraftField(setMessage, e.target.value)}
               />
             </div>
 
@@ -197,12 +170,12 @@ export function ContactForm({ locale }: { locale: Locale }) {
               className={styles.submitBtn}
               disabled={status === "pending"}
             >
-              {status === "pending" ? t.pending : t.send}
+              {status === "pending" ? t("pending") : t("send")}
             </button>
 
             {status === "error" && (
               <div className={styles.alertError} role="alert">
-                {t.error}{" "}
+                {t("error")}{" "}
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </div>
             )}

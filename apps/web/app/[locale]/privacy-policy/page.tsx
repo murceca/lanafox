@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { PolicyDocument } from "../../../components/PolicyDocument";
 import { assertLocale } from "../../../lib/route-locale";
 import { metadataFor } from "../../../lib/seo";
@@ -17,6 +18,8 @@ export default async function PrivacyPolicyPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  return <PolicyDocument locale={assertLocale(locale)} kind="privacy-policy" />;
+  const { locale: rawLocale } = await params;
+  const locale = assertLocale(rawLocale);
+  setRequestLocale(locale);
+  return <PolicyDocument locale={locale} kind="privacy-policy" />;
 }

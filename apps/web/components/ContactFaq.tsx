@@ -1,18 +1,21 @@
 import { Fragment } from "react";
-import faqContent from "../content/faq.json";
+import { getTranslations } from "next-intl/server";
 import { site, type Locale } from "../content/site";
 import styles from "./ContactFaq.module.css";
 
-interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-interface FaqLocaleContent {
-  heading: string;
-  items: FaqItem[];
-}
+const FAQ_IDS = [
+  "services",
+  "location",
+  "booking",
+  "responseTime",
+  "leadTime",
+  "pricingDeposit",
+  "reschedulingCancellation",
+  "deliveryRaw",
+  "posingPrep",
+  "languages",
+  "licensing",
+] as const;
 
 function renderAnswerWithEmail(answer: string) {
   const parts = answer.split(site.email);
@@ -30,8 +33,8 @@ function renderAnswerWithEmail(answer: string) {
   ));
 }
 
-export function ContactFaq({ locale }: { locale: Locale }) {
-  const content = faqContent[locale] as FaqLocaleContent;
+export async function ContactFaq({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Faq" });
 
   return (
     <section
@@ -41,16 +44,18 @@ export function ContactFaq({ locale }: { locale: Locale }) {
     >
       <div className={styles.container}>
         <h2 id="contact-faq-heading" className={styles.heading}>
-          {content.heading}
+          {t("heading")}
         </h2>
 
         <div className={styles.list}>
-          {content.items.map((item) => (
-            <details key={item.id} className={styles.item}>
-              <summary className={styles.question}>{item.question}</summary>
+          {FAQ_IDS.map((id) => (
+            <details key={id} className={styles.item}>
+              <summary className={styles.question}>
+                {t(`items.${id}.question`)}
+              </summary>
               <div className={styles.answer}>
                 <p className={styles.answerText}>
-                  {renderAnswerWithEmail(item.answer)}
+                  {renderAnswerWithEmail(t(`items.${id}.answer`))}
                 </p>
               </div>
             </details>

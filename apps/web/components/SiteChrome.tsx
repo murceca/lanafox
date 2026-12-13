@@ -2,7 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { copy, href, site, type Locale, type Slug } from "../content/site";
+import { useTranslations } from "next-intl";
+import {
+  href,
+  localeSwitcherOrder,
+  site,
+  type Locale,
+  type Slug,
+} from "../content/site";
 import { getImageDimensions } from "../lib/local-images";
 import styles from "./SiteChrome.module.css";
 
@@ -42,7 +49,7 @@ function resolveCurrentSlug(pathname: string | null): Slug {
 export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const slug = resolveCurrentSlug(pathname);
-  const t = copy[locale];
+  const t = useTranslations("Site");
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const [logoW, logoH] = getImageDimensions("/images/logo.png");
 
@@ -65,23 +72,25 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   const navItems: { label: string; target: string; active: boolean }[] = [
     {
-      label: t.nav[0],
+      label: t("navAbout"),
       target: slug === "" ? `${href(locale)}#block-about` : href(locale),
       active: slug === "",
     },
     {
-      label: t.nav[1],
+      label: t("navPortfolio"),
       target: href(locale, "portfolio"),
       active: slug === "portfolio",
     },
     {
-      label: t.nav[2],
+      label: t("navContact"),
       target: href(locale, "contact"),
       active: slug === "contact",
     },
   ];
 
-  const menuLabel = locale === "uk" ? "Меню навігації" : "Navigation menu";
+  const menuLabel = t("menuLabel");
+  const primaryNavLabel = t("primaryNav");
+  const siteLangLabel = t("siteLanguage");
 
   return (
     <header className={styles.header}>
@@ -97,7 +106,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </a>
 
         <div className={styles.desktopBar}>
-          <nav aria-label={ locale === "uk" ? "Основна навігація" : "Primary navigation" }>
+          <nav aria-label={primaryNavLabel}>
             <ul className={styles.navList}>
               {navItems.map((item) => (
                 <li key={item.label}>
@@ -133,24 +142,19 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <div
               className={styles.langSwitcher}
               role="group"
-              aria-label={locale === "uk" ? "Мова сайту" : "Site language"}
+              aria-label={siteLangLabel}
             >
-              <a
-                href={href("uk", slug)}
-                lang="uk"
-                className={`${styles.langLink} ${locale === "uk" ? styles.langLinkActive : ""}`}
-                aria-current={locale === "uk" ? "true" : undefined}
-              >
-                UK
-              </a>
-              <a
-                href={href("en", slug)}
-                lang="en"
-                className={`${styles.langLink} ${locale === "en" ? styles.langLinkActive : ""}`}
-                aria-current={locale === "en" ? "true" : undefined}
-              >
-                EN
-              </a>
+              {localeSwitcherOrder.map((item) => (
+                <a
+                  key={item.locale}
+                  href={href(item.locale, slug)}
+                  lang={item.locale}
+                  className={`${styles.langLink} ${locale === item.locale ? styles.langLinkActive : ""}`}
+                  aria-current={locale === item.locale ? "true" : undefined}
+                >
+                  {item.shortLabel}
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -208,22 +212,17 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </ul>
 
             <div className={styles.mobileLangRow}>
-              <a
-                href={href("uk", slug)}
-                lang="uk"
-                className={`${styles.langLink} ${locale === "uk" ? styles.langLinkActive : ""}`}
-                aria-current={locale === "uk" ? "true" : undefined}
-              >
-                Українська (UK)
-              </a>
-              <a
-                href={href("en", slug)}
-                lang="en"
-                className={`${styles.langLink} ${locale === "en" ? styles.langLinkActive : ""}`}
-                aria-current={locale === "en" ? "true" : undefined}
-              >
-                English (EN)
-              </a>
+              {localeSwitcherOrder.map((item) => (
+                <a
+                  key={item.locale}
+                  href={href(item.locale, slug)}
+                  lang={item.locale}
+                  className={`${styles.langLink} ${locale === item.locale ? styles.langLinkActive : ""}`}
+                  aria-current={locale === item.locale ? "true" : undefined}
+                >
+                  {item.fullLabel}
+                </a>
+              ))}
             </div>
           </div>
         </details>
@@ -233,7 +232,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 }
 
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const t = copy[locale];
+  const t = useTranslations("Site");
   const [logoW, logoH] = getImageDimensions("/images/logo1.png");
 
   return (
@@ -271,7 +270,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               className={styles.footerLegalLink}
               href={href(locale, "privacy-policy")}
             >
-              {t.privacy}
+              {t("privacy")}
             </a>
           </div>
           <div>© 2020–2026 Lana Fox</div>
@@ -280,7 +279,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               className={styles.footerLegalLink}
               href={href(locale, "terms-and-conditions")}
             >
-              {t.terms}
+              {t("terms")}
             </a>
           </div>
         </div>

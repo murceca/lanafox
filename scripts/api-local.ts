@@ -20,13 +20,13 @@ const submit = createService(
 );
 
 const handler = createHttpHandler(submit, [
-  "http://localhost:3000",
   "http://localhost:3101",
   "http://localhost:3102",
 ]);
 
 createServer(async (req, res) => {
   try {
+    await store.cleanup(Date.now());
     if (req.url === "/__test/inbox" && req.method === "GET") {
       if (
         req.headers.origin ||
@@ -57,11 +57,7 @@ createServer(async (req, res) => {
     );
     res.writeHead(response.status, Object.fromEntries(response.headers));
     const body = await response.text();
-    res.end(
-      response.status === 202
-        ? JSON.stringify({ ...JSON.parse(body), delivery: "preview" })
-        : body,
-    );
+    res.end(body);
   } catch {
     res.writeHead(500);
     res.end();

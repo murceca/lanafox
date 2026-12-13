@@ -7,12 +7,22 @@
   padding: 3.5rem 1rem 4.5rem;
   background-color: #2f3336;
   background-image: image-set(
-    url("/optimized/bg-contact-1440.avif") type("image/avif"),
-    url("/optimized/bg-contact-1440.webp") type("image/webp"),
+    url("/optimized/bg-contact-768.avif") type("image/avif"),
+    url("/optimized/bg-contact-768.webp") type("image/webp"),
     url("/images/bg-contact.jpg") type("image/jpeg")
   );
   background-size: cover;
   background-position: center;
+}
+
+@media (min-width: 769px) {
+  .heroBackdrop {
+    background-image: image-set(
+      url("/optimized/bg-contact-1440.avif") type("image/avif"),
+      url("/optimized/bg-contact-1440.webp") type("image/webp"),
+      url("/images/bg-contact.jpg") type("image/jpeg")
+    );
+  }
 }
 
 .card {
@@ -38,16 +48,6 @@
   text-align: center;
   margin: 0 0 1.5rem;
   color: #111111;
-}
-
-.previewBanner {
-  background-color: var(--info-bg);
-  border: 1px solid var(--info-border);
-  border-radius: 4px;
-  padding: 0.8rem 1rem;
-  margin-bottom: 1.35rem;
-  font-size: 0.9rem;
-  color: var(--text);
 }
 
 .fieldGroup {

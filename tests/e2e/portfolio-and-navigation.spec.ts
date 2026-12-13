@@ -70,6 +70,9 @@ test.describe("Portfolio gallery, lightbox, mobile menu, no-JS, and routing", ()
     await page.goto("/portfolio?lang=uk");
     await expect(page).toHaveURL(/\/uk\/portfolio\/$/);
 
+    await page.goto("/portfolio?lang=cs");
+    await expect(page).toHaveURL(/\/cs\/portfolio\/$/);
+
     await page.goto("/contact");
     await expect(page).toHaveURL(/\/en\/contact\/$/);
 
@@ -80,6 +83,7 @@ test.describe("Portfolio gallery, lightbox, mobile menu, no-JS, and routing", ()
     ).toBeVisible();
     await expect(page.locator("main a[href='/en/']")).toBeVisible();
     await expect(page.locator("main a[href='/uk/']")).toBeVisible();
+    await expect(page.locator("main a[href='/cs/']")).toBeVisible();
   });
 });
 

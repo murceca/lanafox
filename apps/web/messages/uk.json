@@ -1,122 +1,124 @@
 {
-  "en": {
-    "heading": "Frequently Asked Questions",
-    "items": [
-      {
-        "id": "services",
-        "question": "What types of photography services do you offer?",
-        "answer": "I offer portrait, landscape, product, event, wedding, lifestyle, and fashion photography, including photo retouching for your photoshoot."
-      },
-      {
-        "id": "location",
-        "question": "Where are you based, and where do you shoot?",
-        "answer": "I am based in Prague and currently available for photoshoots in Prague and across the Czech Republic."
-      },
-      {
-        "id": "booking",
-        "question": "How do I book a photoshoot, and does sending a message confirm my date?",
-        "answer": "You can reach out through the contact form on this page, by email at contact@lanafox.eu, or via Instagram, Facebook, or Threads. To help me reply faster, please include your preferred date, type of shoot, location, and number of people. Sending a message does not automatically confirm a booking, price, or availability—all details are agreed directly afterward, and the website does not process payments."
-      },
-      {
-        "id": "response-time",
-        "question": "How quickly do you respond to enquiries?",
-        "answer": "I usually reply within 24 hours, and often sooner."
-      },
-      {
-        "id": "lead-time",
-        "question": "How far in advance should I book?",
-        "answer": "For weddings, I recommend reaching out as early as possible to secure your date. For all other photoshoots, booking depends on current availability—feel free to message me to check open dates."
-      },
-      {
-        "id": "pricing-deposit",
-        "question": "How does pricing work, and is a deposit required?",
-        "answer": "Pricing is discussed individually based on the type and scope of your shoot. A deposit is required to secure your date, and studio rental fees (if a studio is needed) are paid separately."
-      },
-      {
-        "id": "rescheduling-cancellation",
-        "question": "What happens if I need to reschedule, cancel, or if the weather is bad?",
-        "answer": "Rescheduling or cancellation requires at least 24 hours’ notice; with less than 24 hours’ notice, the deposit is non-refundable. For weddings, larger events, or booked studios, specific terms are agreed upon booking. For outdoor shoots, if bad weather interferes, we will discuss it together and reschedule your session."
-      },
-      {
-        "id": "delivery-raw",
-        "question": "How long does editing take, how will I receive my photos, and do you provide RAW files?",
-        "answer": "Delivery takes about 1 week for portrait sessions and 2–3 weeks for weddings. Finished photos are delivered via a private cloud link. RAW (unedited) files are not provided—together we can discuss which photos you would like retouched in detail, and I also apply basic retouching to the rest of the best shots."
-      },
-      {
-        "id": "posing-prep",
-        "question": "I’m camera-shy or have never done a photoshoot before—will you help?",
-        "answer": "Of course! You don’t need any modeling experience. I will guide you with posing, help you feel relaxed in front of the camera, and assist with preparation ideas such as locations and outfits."
-      },
-      {
-        "id": "languages",
-        "question": "What languages do you work in?",
-        "answer": "I work in English, Ukrainian, and basic Czech."
-      },
-      {
-        "id": "licensing",
-        "question": "Can I use or license photos from your portfolio?",
-        "answer": "Photographs on this website may not be reproduced, distributed, sold, or used commercially without permission. If you would like to ask about licensing or usage rights, please write to contact@lanafox.eu."
-      }
-    ]
+  "Site": {
+    "navAbout": "Про мене",
+    "navPortfolio": "Портфоліо",
+    "navContact": "Контакти",
+    "photography": "Фотографія",
+    "intro": "Привіт! Мене звати Світлана, і я фотограф. Захоплююсь фотографією, музикою та програмуванням.",
+    "portfolio": "Портфоліо",
+    "contact": "Зворотний зв’язок",
+    "privacy": "Політика конфіденційності",
+    "terms": "Умови використання",
+    "skip": "Перейти до вмісту",
+    "menuLabel": "Меню навігації",
+    "primaryNav": "Основна навігація",
+    "siteLanguage": "Мова сайту"
   },
-  "uk": {
+  "Carousel": {
+    "label": "Обрані фотографії",
+    "play": "Відтворити слайд-шоу",
+    "pause": "Призупинити слайд-шоу",
+    "previous": "Попереднє фото",
+    "next": "Наступне фото",
+    "slide": "Слайд {number}",
+    "alt1": "Золота осінь",
+    "alt2": "Осіння алея з опалим листям",
+    "alt3": "Елегантний інтер’єр готелю"
+  },
+  "Home": {
+    "aboutPhotoAlt": "Світлана Грищук",
+    "aboutHeading": "Lana Fox Фотограф",
+    "bioP1": "Привіт! Мене звати Світлана, і я фотограф.",
+    "bioP2": "Захоплююсь фотографією, музикою та програмуванням. У своїй роботі використовую дзеркальну камеру Nikon, яка допомагає мені створювати високоякісні знімки. Крім того, приділяю особливу увагу ретуші та постобробці, тож Ви можете бути впевнені, що я додам ще більше життя, барв і стилю до Вашого фотоальбому! З радістю допоможу Вам зберегти найяскравіші моменти Вашого життя.",
+    "bioP3": "Якщо у Вас виникли запитання або Ви хочете забронювати фотосесію, будь ласка, зв’яжіться зі мною через <contact>форму зворотного зв’язку</contact>.",
+    "bioP4": "Дякую, що знайшли час переглянути мій сайт і <portfolio>портфоліо</portfolio>. Сподіваюся на зустріч із Вами найближчим часом!",
+    "footerText": "Ваш фотограф,",
+    "footerName": "Lana Fox",
+    "servicesHeading": "ПОСЛУГИ",
+    "services": {
+      "portrait": "ПОРТРЕТНА ФОТОЗЙОМКА",
+      "landscape": "ФОТОЗЙОМКА ПЕЙЗАЖІВ",
+      "product": "ФОТОЗЙОМКА ПРОДУКЦІЇ",
+      "event": "ФОТОЗЙОМКА ПОДІЙ",
+      "wedding": "ВЕСІЛЬНА ФОТОЗЙОМКА",
+      "lifestyle": "LIFESTYLE ФОТОЗЙОМКА",
+      "fashion": "FASHION ФОТОЗЙОМКА",
+      "editing": "ОБРОБКА ФОТОГРАФІЙ"
+    },
+    "testimonialsHeading": "ВІДГУКИ",
+    "testimonial1PhotoAlt": "Марина",
+    "testimonial1Title": "Це була чудова фотосесія!",
+    "testimonial1P1": "Світлано, я надзвичайно вдячна за твою чудову роботу та старання. Ти завжди привітна й позитивна людина.",
+    "testimonial1P2": "Зазвичай я сором’язлива й почуваюся трохи ніяково під час фотосесій, але з тобою я змогла розслабитися й чудово провести час.",
+    "testimonial1P3": "У результаті ми отримали безліч справді неймовірних фотографій! Хочеться переглядати їх знову і знову :) Деякі з них з часом відкрилися для мене по-новому й зараз подобаються ще більше. На фотографіях я завжди справжня, і це те, що я найбільше ціную.",
+    "testimonial1Footer": "З нетерпінням чекаю наступної фотосесії!",
+    "testimonial1Name": "Марина"
+  },
+  "Portfolio": {
+    "empty": "Галерея готується до публікації.",
+    "close": "Закрити",
+    "previous": "Попереднє фото",
+    "next": "Наступне фото"
+  },
+  "Contact": {
+    "heading": "Зворотний зв’язок",
+    "name": "Ваше ім’я",
+    "email": "Ваша електронна адреса",
+    "message": "Повідомлення",
+    "send": "Надіслати",
+    "pending": "Надсилання…",
+    "successTitle": "Дякую за Ваше повідомлення!",
+    "successBody": "Ми зв’яжемося з Вами якомога швидше.",
+    "sendAnother": "Надіслати ще одне повідомлення",
+    "error": "Не вдалося обробити запит. Спробуйте ще раз або напишіть нам:"
+  },
+  "Faq": {
     "heading": "Часті запитання",
-    "items": [
-      {
-        "id": "services",
+    "items": {
+      "services": {
         "question": "Які види фотопослуг ви надаєте?",
         "answer": "Я проводжу портретну, пейзажну, предметну, репортажну (події), весільну, lifestyle та fashion фотозйомку, включно з обробкою та ретушшю фотографій із вашої фотосесії."
       },
-      {
-        "id": "location",
+      "location": {
         "question": "Де ви знаходитесь і де проводите зйомки?",
         "answer": "Я перебуваю у Празі та наразі проводжу фотосесії у Празі й по всій Чехії."
       },
-      {
-        "id": "booking",
+      "booking": {
         "question": "Як забронювати фотосесію і чи підтверджує повідомлення бронювання дати?",
         "answer": "Ви можете написати через форму зворотного зв’язку на цій сторінці, на електронну пошту contact@lanafox.eu або в Instagram, Facebook чи Threads. Щоб я могла відповісти швидше, вкажіть бажану дату, тип зйомки, локацію та кількість учасників. Надсилання повідомлення не підтверджує автоматично бронювання, ціну чи доступність — усі деталі ми погоджуємо особисто, а сайт не приймає онлайн-оплату."
       },
-      {
-        "id": "response-time",
+      "responseTime": {
         "question": "Як швидко ви відповідаєте на запити?",
         "answer": "Зазвичай я відповідаю протягом 24 годин, а часто й раніше."
       },
-      {
-        "id": "lead-time",
+      "leadTime": {
         "question": "За скільки часу варто бронювати фотосесію?",
         "answer": "Весільну зйомку раджу бронювати якомога раніше, щоб закріпити вашу дату. Для інших видів зйомок усе залежить від поточної зайнятості — просто напишіть, щоб уточнити вільні дати."
       },
-      {
-        "id": "pricing-deposit",
+      "pricingDeposit": {
         "question": "Як формується вартість і чи потрібна передоплата?",
         "answer": "Вартість обговорюється індивідуально залежно від типу та обсягу зйомки. Для закріплення дати потрібна передоплата. Оренда фотостудії (якщо зйомка проходить у студії) оплачується окремо."
       },
-      {
-        "id": "rescheduling-cancellation",
+      "reschedulingCancellation": {
         "question": "Що робити, якщо потрібно перенести чи скасувати зйомку, або зіпсується погода?",
         "answer": "Про перенесення або скасування зйомки необхідно попередити щонайменше за 24 години — інакше передоплата не повертається. Для весіль, великих подій або орендованих студій умови узгоджуються окремо під час бронювання. Якщо планувалася зйомка на вулиці й погода не дозволяє її провести, ми обговоримо ситуацію та перенесемо фотосесію на інший день."
       },
-      {
-        "id": "delivery-raw",
+      "deliveryRaw": {
         "question": "Скільки триває обробка, як я отримаю фото і чи віддаєте ви RAW-файли?",
         "answer": "Готові фотографії ви отримаєте приблизно за 1 тиждень після портретної зйомки та за 2–3 тижні після весілля. Фото передаються через приватне посилання у хмарному сховищі. RAW (необроблені) файли не надаються — ми можемо разом узгодити, які кадри потребують детальної ретуші, а для решти найвдаліших фото я також виконую базову обробку."
       },
-      {
-        "id": "posing-prep",
+      "posingPrep": {
         "question": "Я соромлюся камери або ніколи не була/не був на фотосесії — ви допоможете?",
         "answer": "Звісно! Вам не потрібен досвід позування. Я допоможу з позами, підкажу ідеї щодо локації та образів і зроблю все, щоб ви почувалися перед камерою вільно та комфортно."
       },
-      {
-        "id": "languages",
+      "languages": {
         "question": "Якими мовами ви спілкуєтесь під час роботи?",
         "answer": "Я спілкуюся англійською, українською та на базовому рівні чеською мовою."
       },
-      {
-        "id": "licensing",
+      "licensing": {
         "question": "Чи можна використовувати або ліцензувати фотографії з вашого портфоліо?",
         "answer": "Фотографії на цьому сайті не можна відтворювати, поширювати, продавати чи використовувати в комерційних цілях без дозволу. Щодо ліцензування або дозволу на використання пишіть на contact@lanafox.eu."
       }
-    ]
+    }
   }
 }

@@ -1,4 +1,4 @@
-import home from "../content/home.json";
+import { getTranslations } from "next-intl/server";
 import { href, type Locale } from "../content/site";
 import {
   getImageDimensions,
@@ -8,13 +8,8 @@ import {
 import { HeroCarousel } from "./HeroCarousel";
 import styles from "./HomePageContent.module.css";
 
-interface TextSegment {
-  text: string;
-  href?: string;
-}
-
-export function HomePageContent({ locale }: { locale: Locale }) {
-  const t = home[locale];
+export async function HomePageContent({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "Home" });
   const [svetaW, svetaH] = getImageDimensions("/images/photo-of-sveta.jpg");
   const [marynaW, marynaH] = getImageDimensions(
     "/images/photos/testimonials/maryna.jpg",
@@ -27,91 +22,95 @@ export function HomePageContent({ locale }: { locale: Locale }) {
     widths: readonly number[];
   }[] = [
     {
-      label: t.services_portrait,
+      label: t("services.portrait"),
       src: "/images/photos/services/portrait-photo.jpg",
       baseName: "service-portrait",
       widths: [360],
     },
     {
-      label: t.services_landscape,
+      label: t("services.landscape"),
       src: "/images/photos/services/landscape-photo.jpg",
       baseName: "service-landscape",
       widths: [480],
     },
     {
-      label: t.services_product,
+      label: t("services.product"),
       src: "/images/photos/services/product-photo.jpg",
       baseName: "service-product",
       widths: [480],
     },
     {
-      label: t.services_event,
+      label: t("services.event"),
       src: "/images/photos/services/event-photo.jpg",
       baseName: "service-event",
       widths: [480],
     },
     {
-      label: t.services_wedding,
+      label: t("services.wedding"),
       src: "/images/photos/services/wedding-photo.jpg",
       baseName: "service-wedding",
       widths: [480],
     },
     {
-      label: t.services_lifestyle,
+      label: t("services.lifestyle"),
       src: "/images/photos/services/lifestyle-photo.jpg",
       baseName: "service-lifestyle",
       widths: [480],
     },
     {
-      label: t.services_fashion,
+      label: t("services.fashion"),
       src: "/images/photos/services/fashion-photo.jpg",
       baseName: "service-fashion",
       widths: [480],
     },
     {
-      label: t.services_editing,
+      label: t("services.editing"),
       src: "/images/photos/services/editing-photo.jpg",
       baseName: "service-editing",
       widths: [480],
     },
   ];
 
-  const descriptionParagraphs = t.description as TextSegment[][];
-  const testimonialParagraphs = t.testimonials_1_description as TextSegment[][];
-
   return (
     <div className={styles.pageContainer}>
-      <HeroCarousel locale={locale} />
+      <HeroCarousel />
 
       <div className={styles.contentSection}>
         <section id="block-about" className={styles.aboutCard}>
           <div className={styles.aboutGrid}>
             <div>
-              <h1 className={styles.aboutHeading}>{t.about_block}</h1>
+              <h1 className={styles.aboutHeading}>{t("aboutHeading")}</h1>
               <div className={styles.prose}>
-                {descriptionParagraphs.map((paragraph, pIndex) => (
-                  <p key={pIndex}>
-                    {paragraph.map((seg, sIndex) => {
-                      if (!seg.href) {
-                        return <span key={sIndex}>{seg.text}</span>;
-                      }
-                      const cleanSlug = seg.href.replace(/^\/+|\/+$/g, "");
-                      return (
-                        <a
-                          key={sIndex}
-                          className={styles.inlineLink}
-                          href={href(locale, cleanSlug)}
-                        >
-                          {seg.text}
-                        </a>
-                      );
-                    })}
-                  </p>
-                ))}
+                <p>{t("bioP1")}</p>
+                <p>{t("bioP2")}</p>
+                <p>
+                  {t.rich("bioP3", {
+                    contact: (chunks) => (
+                      <a
+                        className={styles.inlineLink}
+                        href={href(locale, "contact")}
+                      >
+                        {chunks}
+                      </a>
+                    ),
+                  })}
+                </p>
+                <p>
+                  {t.rich("bioP4", {
+                    portfolio: (chunks) => (
+                      <a
+                        className={styles.inlineLink}
+                        href={href(locale, "portfolio")}
+                      >
+                        {chunks}
+                      </a>
+                    ),
+                  })}
+                </p>
               </div>
               <hr className={styles.divider} />
               <div className={styles.signature}>
-                — {t.footer_text} <cite>{t.footer_name}</cite>
+                — {t("footerText")} <cite>{t("footerName")}</cite>
               </div>
             </div>
 
@@ -138,7 +137,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                 <img
                   className={styles.portraitImg}
                   src="/images/photo-of-sveta.jpg"
-                  alt={t.about_block_photo_alt}
+                  alt={t("aboutPhotoAlt")}
                   width={svetaW}
                   height={svetaH}
                   loading="lazy"
@@ -151,7 +150,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
 
         <section aria-labelledby="services-heading">
           <h2 id="services-heading" className={styles.sectionHeading}>
-            {t.services}
+            {t("servicesHeading")}
           </h2>
           <ul className={styles.servicesGrid}>
             {serviceItems.map((service) => {
@@ -198,10 +197,12 @@ export function HomePageContent({ locale }: { locale: Locale }) {
 
         <section aria-labelledby="testimonials-heading">
           <h2 id="testimonials-heading" className={styles.sectionHeading}>
-            {t.testimonials}
+            {t("testimonialsHeading")}
           </h2>
           <div className={styles.testimonialCard}>
-            <h3 className={styles.testimonialTitle}>{t.testimonials_1_title}</h3>
+            <h3 className={styles.testimonialTitle}>
+              {t("testimonial1Title")}
+            </h3>
             <div className={styles.testimonialGrid}>
               <div className={styles.portraitFrame}>
                 <picture>
@@ -226,7 +227,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   <img
                     className={styles.testimonialImg}
                     src="/images/photos/testimonials/maryna.jpg"
-                    alt={t.testimonials_1_photo_alt}
+                    alt={t("testimonial1PhotoAlt")}
                     width={marynaW}
                     height={marynaH}
                     loading="lazy"
@@ -237,22 +238,14 @@ export function HomePageContent({ locale }: { locale: Locale }) {
 
               <div>
                 <div className={styles.prose}>
-                  {testimonialParagraphs.map((paragraph, pIndex) => (
-                    <p key={pIndex}>
-                      {paragraph.map((seg, sIndex) => (
-                        <span key={sIndex}>{seg.text}</span>
-                      ))}
-                    </p>
-                  ))}
-                  <p>{t.testimonials_1_footer}</p>
+                  <p>{t("testimonial1P1")}</p>
+                  <p>{t("testimonial1P2")}</p>
+                  <p>{t("testimonial1P3")}</p>
+                  <p>{t("testimonial1Footer")}</p>
                 </div>
                 <hr className={styles.divider} />
                 <div className={styles.signature}>
-                  —{" "}
-                  {t.testimonials_1_footer_city
-                    ? `${t.testimonials_1_footer_city} `
-                    : ""}
-                  <cite>{t.testimonials_1_footer_name}</cite>
+                  — <cite>{t("testimonial1Name")}</cite>
                 </div>
               </div>
             </div>
@@ -262,4 +255,3 @@ export function HomePageContent({ locale }: { locale: Locale }) {
     </div>
   );
 }
-

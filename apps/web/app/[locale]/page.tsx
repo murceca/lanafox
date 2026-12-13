@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { HomePageContent } from "../../components/HomePageContent";
 import { assertLocale } from "../../lib/route-locale";
 import { metadataFor } from "../../lib/seo";
@@ -17,6 +18,8 @@ export default async function HomePage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  return <HomePageContent locale={assertLocale(locale)} />;
+  const { locale: rawLocale } = await params;
+  const locale = assertLocale(rawLocale);
+  setRequestLocale(locale);
+  return <HomePageContent locale={locale} />;
 }
