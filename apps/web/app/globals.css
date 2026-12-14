@@ -96,3 +96,8 @@ img {
   color: #ffffff;
 }
 
+/* Hide floating reCAPTCHA v3 badge; localized disclosure links are rendered inline per Google's FAQ. */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+

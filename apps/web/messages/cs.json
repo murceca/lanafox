@@ -12,7 +12,8 @@
     "skip": "Přejít na obsah",
     "menuLabel": "Navigační menu",
     "primaryNav": "Hlavní navigace",
-    "siteLanguage": "Jazyk webu"
+    "siteLanguage": "Jazyk webu",
+    "recaptchaNotice": "Tento web je chráněn službou reCAPTCHA a platí <privacy>Zásady ochrany osobních údajů</privacy> a <terms>Smluvní podmínky</terms> společnosti Google."
   },
   "Carousel": {
     "label": "Vybrané fotografie",
