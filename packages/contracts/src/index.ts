@@ -34,6 +34,7 @@ export const contactSchema = z
     locale: z.enum(locales),
     website: z.string().max(200),
     submissionId: z.string().uuid(),
+    recaptchaToken: z.string().trim().min(1).max(4096).optional(),
   })
   .strict();
 
@@ -131,6 +132,7 @@ export const chatRequestSchema = z
       .max(CHAT_MAX_MESSAGE_LENGTH)
       .optional(),
     resume: chatResumeSchema.optional(),
+    recaptchaToken: z.string().trim().min(1).max(4096).optional(),
   })
   .strict()
   .refine((v) => Boolean(v.message) !== Boolean(v.resume), {

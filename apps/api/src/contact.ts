@@ -5,6 +5,7 @@ import {
   type ContactResponse,
   MAX_BODY_BYTES,
 } from "@lanafox/contracts";
+import type { CaptchaVerifier } from "./recaptcha";
 
 export type SendState = "pending" | "accepted" | "uncertain" | "limited";
 
@@ -49,6 +50,7 @@ export function createService(
   mailer: Mailer,
   pepper: string,
   now = Date.now,
+  verifyCaptcha?: CaptchaVerifier,
 ) {
   if (pepper.length < 32)
     throw Error("Contact hashing secret is not configured");
@@ -83,6 +85,19 @@ export function createService(
     if (!parsed.success) return { status: 400, body: { status: "invalid" } };
     const data = parsed.data;
     if (data.website) return { status: 202, body: { status: "accepted" } };
+    if (verifyCaptcha) {
+      const captchaResult = await verifyCaptcha(
+        data.recaptchaToken,
+        "contact",
+        clientIp,
+      );
+      if (captchaResult === "invalid") {
+        return { status: 400, body: { status: "invalid" } };
+      }
+      if (captchaResult === "unavailable") {
+        return { status: 503, body: { status: "unavailable" } };
+      }
+    }
     const time = now();
     const hour = Math.floor(time / 3600000);
     const globalKey = `global-${hour}`;
@@ -101,7 +116,11 @@ export function createService(
         return { status: 429, body: { status: "limited" } };
     }
     const payloadHash = hash(
-      JSON.stringify({ ...data, submissionId: undefined }),
+      JSON.stringify({
+        ...data,
+        submissionId: undefined,
+        recaptchaToken: undefined,
+      }),
     );
     try {
       const existing = await store.claim(

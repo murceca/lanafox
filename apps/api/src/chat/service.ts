@@ -11,6 +11,7 @@ import {
   type Locale,
 } from "@lanafox/contracts";
 import type { Store } from "../contact";
+import type { CaptchaVerifier } from "../recaptcha";
 import type { CompiledChatAgent } from "./graph/agent";
 import type { ActionResultState } from "./graph/state";
 
@@ -66,6 +67,7 @@ export interface ChatServiceOptions {
   globalHourlyLimit?: number;
   maxTurns?: number;
   now?: () => number;
+  verifyCaptcha?: CaptchaVerifier;
 }
 
 export type ChatServiceResult =
@@ -190,6 +192,19 @@ export function createChatService(options: ChatServiceOptions) {
     }
 
     const req = parsed.data;
+    if (options.verifyCaptcha) {
+      const captchaResult = await options.verifyCaptcha(
+        req.recaptchaToken,
+        "chat",
+        clientIp,
+      );
+      if (captchaResult === "invalid") {
+        return { ok: false, status: 400, body: { status: "invalid" } };
+      }
+      if (captchaResult === "unavailable") {
+        return { ok: false, status: 503, body: { status: "unavailable" } };
+      }
+    }
     const time = now();
     const hour = Math.floor(time / 3_600_000);
     const globalKey = `chat-global-${hour}`;

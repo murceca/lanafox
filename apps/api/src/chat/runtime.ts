@@ -2,6 +2,7 @@ import { TableClient } from "@azure/data-tables";
 import { DefaultAzureCredential } from "@azure/identity";
 import { AcsMailer, TableStore } from "../azure";
 import { createService, type Store } from "../contact";
+import { createRecaptchaVerifierFromEnv } from "../recaptcha";
 import {
   EncryptedTableTokenStore,
   MicrosoftGraphCalendarProvider,
@@ -155,6 +156,7 @@ export async function createChatRuntimeFromEnv(
       env.CHAT_GLOBAL_HOURLY_LIMIT,
       CHAT_GLOBAL_HOURLY_LIMIT,
     ),
+    verifyCaptcha: createRecaptchaVerifierFromEnv(env),
   });
 
   return {

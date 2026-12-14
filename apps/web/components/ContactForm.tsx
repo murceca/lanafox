@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { contactSchema } from "@lanafox/contracts";
 import { site, type Locale } from "../content/site";
 import { apiUrl } from "../lib/api";
+import { executeRecaptcha, preloadRecaptcha } from "../lib/recaptcha";
 import { createUuid } from "../lib/uuid";
 import styles from "./ContactForm.module.css";
 
@@ -20,6 +21,10 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">(
     "idle",
   );
+
+  useEffect(() => {
+    preloadRecaptcha();
+  }, []);
 
   function updateDraftField(setter: (value: string) => void, value: string) {
     setter(value);
@@ -48,10 +53,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
     setStatus("pending");
     try {
+      const recaptchaToken = await executeRecaptcha("contact");
+      const payload = recaptchaToken
+        ? { ...parsed.data, recaptchaToken }
+        : parsed.data;
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {

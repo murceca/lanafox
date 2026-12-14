@@ -12,6 +12,10 @@ import type { CalendarProvider } from "./chat/calendar/types";
 import type { ChatRuntimeConfig } from "./chat/runtime";
 import { createService, type Mailer, type Store } from "./contact";
 import { createHttpHandler } from "./http";
+import {
+  createRecaptchaVerifierFromEnv,
+  type CaptchaVerifier,
+} from "./recaptcha";
 
 app.setup({ enableHttpStream: true });
 
@@ -22,6 +26,7 @@ export interface RuntimeConfig {
   mailer: Mailer;
   secret: string;
   origins: string[];
+  verifyCaptcha?: CaptchaVerifier;
 }
 
 let sharedTableClient: TableClient | null = null;
@@ -72,6 +77,7 @@ export function createRuntimeFromEnv(
     mailer: new AcsMailer(emailEndpoint, emailSender, emailRecipient),
     secret,
     origins,
+    verifyCaptcha: createRecaptchaVerifierFromEnv(env),
   };
 }
 
@@ -102,6 +108,8 @@ export function createAzureContactHandler(getRuntime: () => RuntimeConfig) {
           runtime.store,
           runtime.mailer,
           runtime.secret,
+          Date.now,
+          runtime.verifyCaptcha,
         );
         cachedHandler = createHttpHandler(submit, runtime.origins);
       }

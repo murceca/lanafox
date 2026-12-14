@@ -17,6 +17,7 @@ import {
   type PendingAction,
 } from "@lanafox/contracts";
 import { apiUrl } from "../lib/api";
+import { executeRecaptcha, preloadRecaptcha } from "../lib/recaptcha";
 import { createUuid } from "../lib/uuid";
 import styles from "./ChatWidget.module.css";
 
@@ -78,6 +79,7 @@ export function ChatPanel({
 
   useEffect(() => {
     inputRef.current?.focus();
+    preloadRecaptcha();
     return () => {
       abortRef.current?.abort();
     };
@@ -124,10 +126,14 @@ export function ChatPanel({
     abortRef.current = controller;
 
     try {
+      const recaptchaToken = await executeRecaptcha("chat");
+      const requestBody = recaptchaToken
+        ? { ...payload, recaptchaToken }
+        : payload;
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(requestBody),
         signal: controller.signal,
       });
 
