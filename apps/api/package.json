@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node -e \"const fs=require('fs'),p=require('path');const src=p.join('src','chat','rag','faq-index.json');const dst=p.join('dist','chat','rag','faq-index.json');if(fs.existsSync(src)){fs.mkdirSync(p.dirname(dst),{recursive:true});fs.copyFileSync(src,dst);}\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -13,6 +13,13 @@
     "@azure/data-tables": "13.3.2",
     "@azure/functions": "4.17.1",
     "@azure/identity": "4.14.1",
-    "@lanafox/contracts": "1.0.0"
+    "@azure/msal-node": "7.2.4",
+    "@lanafox/contracts": "1.0.0",
+    "@langchain/core": "1.5.4",
+    "@langchain/google-genai": "2.3.9",
+    "@langchain/langgraph": "1.8.0",
+    "@langchain/langgraph-checkpoint": "1.2.3",
+    "@langchain/openai": "1.8.8",
+    "zod": "4.6.7"
   }
 }

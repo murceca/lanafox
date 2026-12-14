@@ -5,14 +5,8 @@ import { useTranslations } from "next-intl";
 import { contactSchema } from "@lanafox/contracts";
 import { site, type Locale } from "../content/site";
 import { apiUrl } from "../lib/api";
+import { createUuid } from "../lib/uuid";
 import styles from "./ContactForm.module.css";
-
-function createDraftId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return "10000000-1000-4000-8000-100000000000";
-}
 
 export function ContactForm({ locale }: { locale: Locale }) {
   const t = useTranslations("Contact");
@@ -22,7 +16,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
-  const [submissionId, setSubmissionId] = useState<string>(() => createDraftId());
+  const [submissionId, setSubmissionId] = useState<string>(() => createUuid());
   const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">(
     "idle",
   );
@@ -30,7 +24,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   function updateDraftField(setter: (value: string) => void, value: string) {
     setter(value);
     if (status === "error") {
-      setSubmissionId(createDraftId());
+      setSubmissionId(createUuid());
     }
   }
 
@@ -62,7 +56,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
       if (!res.ok) {
         if (res.status === 409 || res.status === 429) {
-          setSubmissionId(createDraftId());
+          setSubmissionId(createUuid());
         }
         setStatus("error");
         return;
@@ -91,7 +85,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 setEmail("");
                 setMessage("");
                 setWebsite("");
-                setSubmissionId(createDraftId());
+                setSubmissionId(createUuid());
                 setStatus("idle");
               }}
             >

@@ -12,6 +12,7 @@ export interface TableEntityRow {
   count?: number;
   expires?: number;
   etag?: string;
+  [key: string]: unknown;
 }
 
 export interface TableClientLike {
@@ -171,17 +172,33 @@ export class TableStore implements Store {
     const entities = this.client.listEntities({
       queryOptions: { filter: odata`expires lt ${safeNow}` },
     });
+    const pendingDeletes: Promise<void>[] = [];
+    const flushDeletes = async () => {
+      if (pendingDeletes.length === 0) return;
+      const batch = pendingDeletes.splice(0, pendingDeletes.length);
+      await Promise.all(batch);
+    };
+
     for await (const entity of entities) {
       if (entity.partitionKey && entity.rowKey) {
-        try {
-          await this.client.deleteEntity(entity.partitionKey, entity.rowKey);
-        } catch (deleteError) {
-          if (getStatusCode(deleteError) !== 404) {
-            throw deleteError;
-          }
+        const pk = entity.partitionKey;
+        const rk = entity.rowKey;
+        pendingDeletes.push(
+          this.client.deleteEntity(pk, rk).then(
+            () => undefined,
+            (deleteError) => {
+              if (getStatusCode(deleteError) !== 404) {
+                throw deleteError;
+              }
+            },
+          ),
+        );
+        if (pendingDeletes.length >= 10) {
+          await flushDeletes();
         }
       }
     }
+    await flushDeletes();
   }
 }
 

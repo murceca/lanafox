@@ -1,7 +1,10 @@
 import { MAX_BODY_BYTES } from "@lanafox/contracts";
 import type { Result } from "./contact";
 
-export async function readBounded(body: ReadableStream<Uint8Array> | null) {
+export async function readBounded(
+  body: ReadableStream<Uint8Array> | null,
+  maxBytes = MAX_BODY_BYTES,
+) {
   if (!body) return "";
   const reader = body.getReader();
   const chunks: Uint8Array[] = [];
@@ -11,7 +14,7 @@ export async function readBounded(body: ReadableStream<Uint8Array> | null) {
       const { done, value } = await reader.read();
       if (done) break;
       length += value.byteLength;
-      if (length > MAX_BODY_BYTES) {
+      if (length > maxBytes) {
         await reader.cancel();
         throw Error("oversize");
       }
@@ -51,7 +54,12 @@ export function createHttpHandler(
         status: 405,
         headers: { ...headers, Allow: "POST, OPTIONS" },
       });
-    if (!request.headers.get("content-type")?.startsWith("application/json"))
+    if (
+      !request.headers
+        .get("content-type")
+        ?.toLowerCase()
+        .startsWith("application/json")
+    )
       return new Response(JSON.stringify({ status: "invalid" }), {
         status: 415,
         headers,
@@ -72,7 +80,9 @@ export function createHttpHandler(
     }
     try {
       const clientIp =
-        request.headers.get("cf-connecting-ip")?.trim() || undefined;
+        request.headers.get("cf-connecting-ip")?.trim() ||
+        request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        undefined;
       const result = await submit(raw, clientIp);
       if (result.status === 429) headers["Retry-After"] = "3600";
       return new Response(JSON.stringify(result.body), {

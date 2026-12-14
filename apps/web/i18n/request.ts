@@ -1,5 +1,6 @@
 import { getRequestConfig } from "next-intl/server";
-import { locales, messages, type Locale } from "../content/site";
+import { messages } from "../content/messages";
+import { locales, type Locale } from "../content/site";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

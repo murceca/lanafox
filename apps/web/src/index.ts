@@ -1,11 +1,10 @@
+export { messages, type Messages } from "../content/messages";
 export {
   href,
   locales,
-  messages,
   site,
   slugs,
   type Locale,
-  type Messages,
   type Slug,
 } from "../content/site";
 export {

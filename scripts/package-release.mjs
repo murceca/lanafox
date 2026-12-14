@@ -14,8 +14,15 @@ const WEB_FORBIDDEN_PATTERNS = [
   "cloudinary://",
   "API_HASH_SECRET",
   "CONTACT_HASH_SECRET",
+  "GOOGLE_API_KEY",
+  "OPENAI_API_KEY",
+  "MS_CLIENT_SECRET",
+  "MS_REFRESH_TOKEN",
+  "CHAT_TOKEN_ENCRYPTION_KEY",
+  "AIzaSy",
+  "sk-proj-",
 ];
-const API_FORBIDDEN_PATTERNS = ["cloudinary://"];
+const API_FORBIDDEN_PATTERNS = ["cloudinary://", "AIzaSy", "sk-proj-"];
 
 async function ensureWebOut() {
   try {
@@ -62,8 +69,12 @@ async function scanAndHashDirectory(dir, forbiddenPatterns, baseDir = dir) {
 
 await ensureWebOut();
 
-// Compile shared contracts and API workspace
+// Compile shared contracts, build trilingual FAQ index, and compile API workspace
 execFileSync("npm", ["run", "build", "-w", "@lanafox/contracts"], {
+  cwd: rootDir,
+  stdio: "inherit",
+});
+execFileSync("npm", ["run", "build:faq-index"], {
   cwd: rootDir,
   stdio: "inherit",
 });
@@ -96,6 +107,9 @@ await fs.cp(
   path.join(rootDir, "apps", "api", "dist"),
   path.join(apiArtifactDir, "dist"),
   { recursive: true },
+);
+await fs.access(
+  path.join(apiArtifactDir, "dist", "chat", "rag", "faq-index.json"),
 );
 
 execFileSync("npm", ["ci", "--omit=dev", "--ignore-scripts"], {
