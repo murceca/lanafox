@@ -12,7 +12,8 @@
     "skip": "Перейти до вмісту",
     "menuLabel": "Меню навігації",
     "primaryNav": "Основна навігація",
-    "siteLanguage": "Мова сайту"
+    "siteLanguage": "Мова сайту",
+    "recaptchaNotice": "Цей сайт захищено reCAPTCHA; діють <privacy>Політика конфіденційності</privacy> та <terms>Умови використання</terms> Google."
   },
   "Carousel": {
     "label": "Обрані фотографії",

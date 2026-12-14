@@ -19,6 +19,7 @@ import {
 import { apiUrl } from "../lib/api";
 import { executeRecaptcha, preloadRecaptcha } from "../lib/recaptcha";
 import { createUuid } from "../lib/uuid";
+import { RecaptchaNotice } from "./RecaptchaNotice";
 import styles from "./ChatWidget.module.css";
 
 interface UiMessage {
@@ -547,6 +548,7 @@ export function ChatPanel({
           {t("send")}
         </button>
       </form>
+      <RecaptchaNotice className={styles.recaptchaNotice} />
     </section>
   );
 }
