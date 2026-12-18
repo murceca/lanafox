@@ -12,8 +12,7 @@
     "skip": "Skip to content",
     "menuLabel": "Navigation menu",
     "primaryNav": "Primary navigation",
-    "siteLanguage": "Site language",
-    "recaptchaNotice": "This site is protected by reCAPTCHA and the Google <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms> apply."
+    "siteLanguage": "Site language"
   },
   "Carousel": {
     "label": "Featured photographs",

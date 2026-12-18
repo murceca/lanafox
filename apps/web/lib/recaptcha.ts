@@ -1,30 +1,49 @@
 export type RecaptchaAction = "contact" | "chat";
 
-interface GrecaptchaApi {
-  ready(callback: () => void): void;
-  execute(siteKey: string, options: { action: string }): Promise<string>;
+interface TurnstileRenderOptions {
+  sitekey: string;
+  action?: string;
+  execution?: "render" | "execute";
+  appearance?: "always" | "execute" | "interaction-only";
+  callback?: (token: string) => void;
+  "error-callback"?: (errorCode?: string) => void;
+  "expired-callback"?: () => void;
+  "timeout-callback"?: () => void;
+}
+
+interface TurnstileApi {
+  ready?(callback: () => void): void;
+  render(
+    container: string | HTMLElement,
+    options: TurnstileRenderOptions,
+  ): string;
+  execute(containerOrWidgetId: string | HTMLElement): void;
+  remove(widgetId: string): void;
 }
 
 declare global {
   interface Window {
-    grecaptcha?: GrecaptchaApi;
+    turnstile?: TurnstileApi;
   }
 }
 
-export const RECAPTCHA_SITE_KEY = (
-  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""
+export const TURNSTILE_SITE_KEY = (
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""
 ).trim();
 
-const SCRIPT_ID = "lanafox-recaptcha-v3";
+const SCRIPT_ID = "lanafox-turnstile";
+const SCRIPT_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const LOAD_TIMEOUT_MS = 8000;
+const EXECUTE_TIMEOUT_MS = 30000;
 
 let scriptPromise: Promise<void> | null = null;
 
-function loadRecaptchaScript(): Promise<void> {
-  if (typeof window === "undefined" || !RECAPTCHA_SITE_KEY) {
+function loadTurnstileScript(): Promise<void> {
+  if (typeof window === "undefined" || !TURNSTILE_SITE_KEY) {
     return Promise.resolve();
   }
-  if (window.grecaptcha?.execute) {
+  if (window.turnstile?.render) {
     return Promise.resolve();
   }
   if (scriptPromise) {
@@ -40,7 +59,7 @@ function loadRecaptchaScript(): Promise<void> {
     const timer = window.setTimeout(() => {
       cleanup();
       scriptPromise = null;
-      reject(new Error("reCAPTCHA load timed out"));
+      reject(new Error("Turnstile load timed out"));
     }, LOAD_TIMEOUT_MS);
 
     function onLoad() {
@@ -51,7 +70,7 @@ function loadRecaptchaScript(): Promise<void> {
     function onError() {
       cleanup();
       scriptPromise = null;
-      reject(new Error("reCAPTCHA script failed to load"));
+      reject(new Error("Turnstile script failed to load"));
     }
 
     function cleanup() {
@@ -65,7 +84,7 @@ function loadRecaptchaScript(): Promise<void> {
 
     if (!existing) {
       script.id = SCRIPT_ID;
-      script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(RECAPTCHA_SITE_KEY)}`;
+      script.src = SCRIPT_URL;
       script.async = true;
       script.defer = true;
       document.head.appendChild(script);
@@ -76,33 +95,98 @@ function loadRecaptchaScript(): Promise<void> {
 }
 
 export function preloadRecaptcha(): void {
-  if (!RECAPTCHA_SITE_KEY || typeof window === "undefined") return;
-  void loadRecaptchaScript().catch(() => undefined);
+  if (!TURNSTILE_SITE_KEY || typeof window === "undefined") return;
+  void loadTurnstileScript().catch(() => undefined);
 }
 
 export async function executeRecaptcha(
   action: RecaptchaAction,
 ): Promise<string | undefined> {
-  if (!RECAPTCHA_SITE_KEY) {
+  if (!TURNSTILE_SITE_KEY) {
     return undefined;
   }
 
-  await loadRecaptchaScript();
-  const grecaptcha = window.grecaptcha;
-  if (!grecaptcha) {
-    throw new Error("reCAPTCHA API unavailable");
+  await loadTurnstileScript();
+  const turnstile = window.turnstile;
+  if (!turnstile) {
+    throw new Error("Turnstile API unavailable");
   }
 
+  const container = document.createElement("div");
+  container.style.position = "fixed";
+  container.style.bottom = "16px";
+  container.style.right = "16px";
+  container.style.zIndex = "2147483647";
+  document.body.appendChild(container);
+
   const token = await new Promise<string>((resolve, reject) => {
-    grecaptcha.ready(() => {
-      grecaptcha
-        .execute(RECAPTCHA_SITE_KEY, { action })
-        .then(resolve, reject);
-    });
+    let settled = false;
+    let widgetId: string | undefined;
+
+    const timer = window.setTimeout(() => {
+      finishError(new Error("Turnstile verification timed out"));
+    }, EXECUTE_TIMEOUT_MS);
+
+    function cleanup() {
+      window.clearTimeout(timer);
+      if (widgetId) {
+        try {
+          turnstile?.remove(widgetId);
+        } catch {
+          // Ignore cleanup errors if widget was already removed
+        }
+      }
+      container.remove();
+    }
+
+    function finishSuccess(value: string) {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(value);
+    }
+
+    function finishError(err: Error) {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(err);
+    }
+
+    const startWidget = () => {
+      try {
+        widgetId = turnstile.render(container, {
+          sitekey: TURNSTILE_SITE_KEY,
+          action,
+          execution: "execute",
+          appearance: "interaction-only",
+          callback: (tok) => finishSuccess(tok),
+          "error-callback": (code) =>
+            finishError(
+              new Error(`Turnstile verification failed${code ? `: ${code}` : ""}`),
+            ),
+          "expired-callback": () =>
+            finishError(new Error("Turnstile token expired")),
+          "timeout-callback": () =>
+            finishError(new Error("Turnstile challenge timed out")),
+        });
+        turnstile.execute(widgetId);
+      } catch (err) {
+        finishError(
+          err instanceof Error ? err : new Error("Turnstile execution failed"),
+        );
+      }
+    };
+
+    if (typeof turnstile.ready === "function") {
+      turnstile.ready(startWidget);
+    } else {
+      startWidget();
+    }
   });
 
   if (!token || !token.trim()) {
-    throw new Error("Empty reCAPTCHA token");
+    throw new Error("Empty Turnstile token");
   }
   return token.trim();
 }

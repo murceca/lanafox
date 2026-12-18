@@ -9,7 +9,6 @@ export type CaptchaVerifier = (
 
 export interface RecaptchaVerifierOptions {
   secretKey: string;
-  minScore?: number;
   allowedHostnames?: string[];
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
@@ -17,13 +16,12 @@ export interface RecaptchaVerifierOptions {
 
 interface SiteVerifyResponse {
   success?: boolean;
-  score?: number;
   action?: string;
   hostname?: string;
 }
 
-const SITEVERIFY_URL = "https://www.google.com/recaptcha/api/siteverify";
-export const DEFAULT_RECAPTCHA_MIN_SCORE = 0.5;
+const SITEVERIFY_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const DEFAULT_TIMEOUT_MS = 5000;
 
 function parseHostnamesFromOrigins(originsRaw: string | undefined): string[] {
@@ -49,9 +47,8 @@ export function createRecaptchaVerifier(
 ): CaptchaVerifier {
   const secretKey = options.secretKey.trim();
   if (!secretKey) {
-    throw new Error("reCAPTCHA secret key is not configured");
+    throw new Error("Turnstile secret key is not configured");
   }
-  const minScore = options.minScore ?? DEFAULT_RECAPTCHA_MIN_SCORE;
   const allowedHostnames = (options.allowedHostnames ?? [])
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean);
@@ -96,9 +93,6 @@ export function createRecaptchaVerifier(
       if (data.action !== expectedAction) {
         return "invalid";
       }
-      if (typeof data.score !== "number" || data.score < minScore) {
-        return "invalid";
-      }
       if (allowedHostnames.length > 0) {
         const hostname =
           typeof data.hostname === "string" ? data.hostname.toLowerCase() : "";
@@ -117,21 +111,12 @@ export function createRecaptchaVerifierFromEnv(
   env: NodeJS.ProcessEnv = process.env,
   fetchImpl?: typeof fetch,
 ): CaptchaVerifier | undefined {
-  const secretKey = env.RECAPTCHA_SECRET_KEY?.trim();
+  const secretKey = env.TURNSTILE_SECRET_KEY?.trim();
   if (!secretKey) {
     return undefined;
   }
 
-  let minScore = DEFAULT_RECAPTCHA_MIN_SCORE;
-  if (env.RECAPTCHA_MIN_SCORE !== undefined && env.RECAPTCHA_MIN_SCORE !== "") {
-    const parsed = Number.parseFloat(env.RECAPTCHA_MIN_SCORE);
-    if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) {
-      minScore = parsed;
-    }
-  }
-
-  const explicitHostnames = env.RECAPTCHA_ALLOWED_HOSTNAMES
-    ?.split(",")
+  const explicitHostnames = env.TURNSTILE_ALLOWED_HOSTNAMES?.split(",")
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean);
   const allowedHostnames =
@@ -141,7 +126,6 @@ export function createRecaptchaVerifierFromEnv(
 
   return createRecaptchaVerifier({
     secretKey,
-    minScore,
     allowedHostnames,
     fetchImpl,
   });

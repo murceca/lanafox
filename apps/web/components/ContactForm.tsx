@@ -7,7 +7,6 @@ import { site, type Locale } from "../content/site";
 import { apiUrl } from "../lib/api";
 import { executeRecaptcha, preloadRecaptcha } from "../lib/recaptcha";
 import { createUuid } from "../lib/uuid";
-import { RecaptchaNotice } from "./RecaptchaNotice";
 import styles from "./ContactForm.module.css";
 
 export function ContactForm({ locale }: { locale: Locale }) {
@@ -176,8 +175,6 @@ export function ContactForm({ locale }: { locale: Locale }) {
             >
               {status === "pending" ? t("pending") : t("send")}
             </button>
-
-            <RecaptchaNotice className={styles.recaptchaNotice} />
 
             {status === "error" && (
               <div className={styles.alertError} role="alert">

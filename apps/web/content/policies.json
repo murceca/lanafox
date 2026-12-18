@@ -17,7 +17,8 @@
         "How the website processes information",
         [
           "Public photographs are delivered by Cloudinary. Loading an image sends a request to that service, which may receive technical information such as your IP address and browser details.",
-          "The contact endpoint runs on Microsoft Azure and delivers messages through Azure Communication Services. A submission identifier and keyed cryptographic fingerprints are used to prevent duplicate messages and limit abuse; rate-limit records do not contain your message text or plaintext email address."
+          "The contact endpoint runs on Microsoft Azure and delivers messages through Azure Communication Services. A submission identifier and keyed cryptographic fingerprints are used to prevent duplicate messages and limit abuse; rate-limit records do not contain your message text or plaintext email address.",
+          "Traffic security and bot protection for the contact form and chat assistant are provided by Cloudflare (including Cloudflare Turnstile), which processes technical request signals strictly to prevent automated abuse."
         ]
       ],
       [
@@ -105,7 +106,8 @@
         "Як сайт обробляє інформацію",
         [
           "Публічні фотографії доставляються через Cloudinary. Завантаження зображення надсилає запит до цього сервісу, який може отримувати технічні відомості, зокрема IP-адресу та інформацію про браузер.",
-          "Сервер форми зв’язку працює в Microsoft Azure та надсилає листи через Azure Communication Services. Ідентифікатор запиту та криптографічні відбитки використовуються для запобігання дублюванню повідомлень і зловживанням. Записи обмеження частоти не містять тексту повідомлення або електронної адреси у відкритому вигляді."
+          "Сервер форми зв’язку працює в Microsoft Azure та надсилає листи через Azure Communication Services. Ідентифікатор запиту та криптографічні відбитки використовуються для запобігання дублюванню повідомлень і зловживанням. Записи обмеження частоти не містять тексту повідомлення або електронної адреси у відкритому вигляді.",
+          "Захист трафіку та перевірку від автоматизованого зловживання для форми зв’язку й чат-помічника забезпечує Cloudflare (зокрема Cloudflare Turnstile), який обробляє технічні параметри запиту виключно з метою безпеки."
         ]
       ],
       [
@@ -193,7 +195,8 @@
         "Jak web zpracovává informace",
         [
           "Veřejné fotografie jsou doručovány prostřednictvím služby Cloudinary. Načtení obrázku odešle požadavek této službě, která může obdržet technické údaje, například Vaši IP adresu a informace o prohlížeči.",
-          "Rozhraní kontaktního formuláře běží na platformě Microsoft Azure a zprávy doručuje prostřednictvím služby Azure Communication Services. Identifikátor odeslání a kryptografické otisky slouží k předcházení duplicitním zprávám a omezení zneužití; záznamy o omezení četnosti neobsahují text Vaší zprávy ani e-mailovou adresu v čitelné podobě."
+          "Rozhraní kontaktního formuláře běží na platformě Microsoft Azure a zprávy doručuje prostřednictvím služby Azure Communication Services. Identifikátor odeslání a kryptografické otisky slouží k předcházení duplicitním zprávám a omezení zneužití; záznamy o omezení četnosti neobsahují text Vaší zprávy ani e-mailovou adresu v čitelné podobě.",
+          "Zabezpečení provozu a ochranu proti automatizovanému zneužití u kontaktního formuláře a chatovacího asistenta zajišťuje společnost Cloudflare (včetně služby Cloudflare Turnstile), která zpracovává technické údaje požadavku výhradně za účelem ochrany před boty."
         ]
       ],
       [

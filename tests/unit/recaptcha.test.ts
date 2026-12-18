@@ -51,18 +51,16 @@ function makeMockFetch(
   }) as typeof fetch;
 }
 
-test("createRecaptchaVerifier validates success, action, score, hostname, and remoteip", async () => {
+test("createRecaptchaVerifier validates success, action, hostname, and remoteip", async () => {
   let capturedBody = "";
   const verify = createRecaptchaVerifier({
     secretKey: "test-secret",
-    minScore: 0.5,
     allowedHostnames: ["lanafox.eu"],
     fetchImpl: makeMockFetch(
       200,
       {
         success: true,
         action: "contact",
-        score: 0.9,
         hostname: "lanafox.eu",
       },
       (init) => {
@@ -78,7 +76,7 @@ test("createRecaptchaVerifier validates success, action, score, hostname, and re
   assert.match(capturedBody, /remoteip=203\.0\.113\.10/);
 });
 
-test("createRecaptchaVerifier rejects missing token, wrong action, low score, wrong hostname, and handles upstream failures", async () => {
+test("createRecaptchaVerifier rejects missing token, wrong action, failed challenge, wrong hostname, and handles upstream failures", async () => {
   let fetchCalled = false;
   const verifyMissing = createRecaptchaVerifier({
     secretKey: "test-secret",
@@ -96,21 +94,18 @@ test("createRecaptchaVerifier rejects missing token, wrong action, low score, wr
     fetchImpl: makeMockFetch(200, {
       success: true,
       action: "chat",
-      score: 0.9,
     }),
   });
   assert.equal(await verifyWrongAction("tok", "contact"), "invalid");
 
-  const verifyLowScore = createRecaptchaVerifier({
+  const verifyFailed = createRecaptchaVerifier({
     secretKey: "test-secret",
-    minScore: 0.5,
     fetchImpl: makeMockFetch(200, {
-      success: true,
+      success: false,
       action: "contact",
-      score: 0.2,
     }),
   });
-  assert.equal(await verifyLowScore("tok", "contact"), "invalid");
+  assert.equal(await verifyFailed("tok", "contact"), "invalid");
 
   const verifyWrongHost = createRecaptchaVerifier({
     secretKey: "test-secret",
@@ -118,7 +113,6 @@ test("createRecaptchaVerifier rejects missing token, wrong action, low score, wr
     fetchImpl: makeMockFetch(200, {
       success: true,
       action: "contact",
-      score: 0.9,
       hostname: "evil.example",
     }),
   });
@@ -144,14 +138,12 @@ test("createRecaptchaVerifierFromEnv is opt-in and derives hostnames from ALLOWE
 
   const verify = createRecaptchaVerifierFromEnv(
     {
-      RECAPTCHA_SECRET_KEY: "secret-from-env",
-      RECAPTCHA_MIN_SCORE: "0.7",
+      TURNSTILE_SECRET_KEY: "secret-from-env",
       ALLOWED_ORIGINS: "https://lanafox.eu, https://www.lanafox.eu",
     },
     makeMockFetch(200, {
       success: true,
       action: "chat",
-      score: 0.75,
       hostname: "lanafox.eu",
     }),
   );
