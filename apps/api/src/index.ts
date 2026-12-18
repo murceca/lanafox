@@ -98,7 +98,6 @@ export { createHttpHandler, readBounded } from "./http";
 export {
   createRecaptchaVerifier,
   createRecaptchaVerifierFromEnv,
-  DEFAULT_RECAPTCHA_MIN_SCORE,
   type CaptchaAction,
   type CaptchaVerificationResult,
   type CaptchaVerifier,
