@@ -56,6 +56,9 @@ function loadTurnstileScript(): Promise<void> {
 
     const timer = window.setTimeout(() => {
       cleanup();
+      if (!existing) {
+        script.remove();
+      }
       scriptPromise = null;
       reject(new Error("Turnstile load timed out"));
     }, LOAD_TIMEOUT_MS);
@@ -67,6 +70,9 @@ function loadTurnstileScript(): Promise<void> {
 
     function onError() {
       cleanup();
+      if (!existing) {
+        script.remove();
+      }
       scriptPromise = null;
       reject(new Error("Turnstile script failed to load"));
     }
@@ -83,8 +89,6 @@ function loadTurnstileScript(): Promise<void> {
     if (!existing) {
       script.id = SCRIPT_ID;
       script.src = SCRIPT_URL;
-      script.async = true;
-      script.defer = true;
       document.head.appendChild(script);
     }
   });
@@ -106,7 +110,7 @@ export async function executeRecaptcha(
 
   await loadTurnstileScript();
   const turnstile = window.turnstile;
-  if (!turnstile) {
+  if (!turnstile || typeof turnstile.render !== "function") {
     throw new Error("Turnstile API unavailable");
   }
 
@@ -174,11 +178,7 @@ export async function executeRecaptcha(
       }
     };
 
-    if (typeof turnstile.ready === "function") {
-      turnstile.ready(startWidget);
-    } else {
-      startWidget();
-    }
+    startWidget();
   });
 
   if (!token || !token.trim()) {
