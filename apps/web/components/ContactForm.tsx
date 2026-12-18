@@ -72,7 +72,11 @@ export function ContactForm({ locale }: { locale: Locale }) {
       }
 
       setStatus("success");
-    } catch {
+    } catch (err) {
+      console.error(
+        "Contact submission failed:",
+        err instanceof Error ? err.message : "unknown error",
+      );
       setStatus("error");
     }
   }

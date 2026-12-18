@@ -3,7 +3,6 @@ export type RecaptchaAction = "contact" | "chat";
 interface TurnstileRenderOptions {
   sitekey: string;
   action?: string;
-  execution?: "render" | "execute";
   appearance?: "always" | "execute" | "interaction-only";
   callback?: (token: string) => void;
   "error-callback"?: (errorCode?: string) => void;
@@ -17,7 +16,6 @@ interface TurnstileApi {
     container: string | HTMLElement,
     options: TurnstileRenderOptions,
   ): string;
-  execute(containerOrWidgetId: string | HTMLElement): void;
   remove(widgetId: string): void;
 }
 
@@ -158,7 +156,6 @@ export async function executeRecaptcha(
         widgetId = turnstile.render(container, {
           sitekey: TURNSTILE_SITE_KEY,
           action,
-          execution: "execute",
           appearance: "interaction-only",
           callback: (tok) => finishSuccess(tok),
           "error-callback": (code) =>
@@ -170,7 +167,6 @@ export async function executeRecaptcha(
           "timeout-callback": () =>
             finishError(new Error("Turnstile challenge timed out")),
         });
-        turnstile.execute(widgetId);
       } catch (err) {
         finishError(
           err instanceof Error ? err : new Error("Turnstile execution failed"),
