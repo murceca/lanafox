@@ -18,7 +18,7 @@ export default function NotFound() {
         {messages.en.Site.skip}
       </a>
       <SiteHeader locale="en" />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <NotFoundView />
       </main>
       <SiteFooter locale="en" />

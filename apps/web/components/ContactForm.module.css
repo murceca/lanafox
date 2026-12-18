@@ -79,6 +79,17 @@
   min-height: 150px;
 }
 
+.inputInvalid {
+  border-color: var(--danger-text);
+}
+
+.fieldError {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--danger-text);
+}
+
 .honeypot {
   position: absolute;
   left: -9999px;

@@ -36,7 +36,7 @@ export function NotFoundView() {
         <p className={styles.subtext} lang="cs">
           Stránka bohužel nebyla nalezena.
         </p>
-        <div className={styles.actions}>
+        <nav className={styles.actions} aria-label="Language home pages">
           <a className={styles.linkBtn} href="/en/">
             English Home
           </a>
@@ -46,7 +46,7 @@ export function NotFoundView() {
           <a className={styles.linkBtn} href="/cs/" lang="cs">
             Domů česky
           </a>
-        </div>
+        </nav>
       </div>
     </div>
   );

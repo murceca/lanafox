@@ -18,6 +18,7 @@ export interface GalleryItem {
 export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
   const t = useTranslations("Portfolio");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const gridRef = useRef<HTMLUListElement | null>(null);
   const triggerRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prevBtnRef = useRef<HTMLButtonElement>(null);
@@ -45,10 +46,26 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
     setActiveIndex((cur) => (cur === null ? null : (cur + 1) % items.length));
   }, [items.length]);
 
+  const isOpen = activeIndex !== null;
+
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const backgroundNodes: HTMLElement[] = [];
+    const candidates = [
+      gridRef.current,
+      document.querySelector("header"),
+      document.querySelector("footer"),
+    ];
+    for (const node of candidates) {
+      if (node instanceof HTMLElement && !node.inert) {
+        node.inert = true;
+        backgroundNodes.push(node);
+      }
+    }
+
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -83,9 +100,12 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      for (const node of backgroundNodes) {
+        node.inert = false;
+      }
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeIndex, closeLightbox, showNext, showPrev]);
+  }, [isOpen, closeLightbox, showNext, showPrev]);
 
   if (!items.length) {
     return <p className={styles.emptyState}>{t("empty")}</p>;
@@ -95,7 +115,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <>
-      <ul className={styles.grid} data-testid="portfolio-grid">
+      <ul ref={gridRef} className={styles.grid} data-testid="portfolio-grid">
         {items.map((item, idx) => (
           <li key={item.publicId} className={styles.card}>
             <a
@@ -150,6 +170,14 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
           }}
         >
           <div className={styles.dialogContent}>
+            <div className="srOnly" aria-live="polite" aria-atomic="true">
+              {t("photoOf", {
+                current: activeIndex + 1,
+                total: items.length,
+              })}
+              : {activeItem.caption || activeItem.alt}
+            </div>
+
             <div className={styles.topBar}>
               <span className={styles.counter}>
                 {activeIndex + 1} / {items.length}
@@ -172,7 +200,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
                 aria-label={t("previous")}
                 onClick={showPrev}
               >
-                ‹
+                <span aria-hidden="true">‹</span>
               </button>
 
               <figure className={styles.stageFigure}>
@@ -195,7 +223,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[] }) {
                 aria-label={t("next")}
                 onClick={showNext}
               >
-                ›
+                <span aria-hidden="true">›</span>
               </button>
             </div>
           </div>

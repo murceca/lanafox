@@ -74,6 +74,7 @@ export function ChatPanel({
   const [errorText, setErrorText] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const confirmHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const logRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -101,6 +102,12 @@ export function ChatPanel({
       logRef.current.scrollTop = logRef.current.scrollHeight;
     }
   }, [messages, pendingAction, isStreaming, errorText]);
+
+  useEffect(() => {
+    if (pendingAction) {
+      confirmHeadingRef.current?.focus();
+    }
+  }, [pendingAction]);
 
   async function sendPayload(payload: ChatRequest, userDisplayText?: string) {
     if (isStreaming) return;
@@ -351,7 +358,7 @@ export function ChatPanel({
             onClick={onClose}
             aria-label={t("closeLabel")}
           >
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         </div>
       </header>
@@ -362,6 +369,7 @@ export function ChatPanel({
         role="log"
         aria-live="polite"
         aria-relevant="additions text"
+        aria-busy={isStreaming}
       >
         {messages.map((msg) => (
           <div
@@ -376,6 +384,11 @@ export function ChatPanel({
                   msg.role === "user" ? styles.userBubble : styles.assistantBubble
                 }`}
               >
+                <span className={styles.srOnly}>
+                  {msg.role === "user"
+                    ? t("speakerUser")
+                    : t("speakerAssistant")}{" "}
+                </span>
                 {msg.text}
               </div>
             )}
@@ -435,7 +448,11 @@ export function ChatPanel({
             className={styles.confirmCard}
             data-testid="chat-confirmation-card"
           >
-            <h3 className={styles.confirmTitle}>
+            <h3
+              ref={confirmHeadingRef}
+              tabIndex={-1}
+              className={styles.confirmTitle}
+            >
               {pendingAction.kind === "booking"
                 ? t("bookingConfirmTitle")
                 : t("contactConfirmTitle")}
@@ -511,18 +528,18 @@ export function ChatPanel({
           </div>
         )}
 
-        {isStreaming && (
-          <p className={styles.statusPending} aria-live="polite">
-            {t("sending")}
-          </p>
-        )}
-
         {errorText && (
           <div className={styles.alertError} role="alert">
             {errorText}
           </div>
         )}
       </div>
+
+      {isStreaming && (
+        <p className={styles.statusPending} aria-live="polite">
+          {t("sending")}
+        </p>
+      )}
 
       <form className={styles.composer} onSubmit={handleSubmit}>
         <label htmlFor="lanafox-chat-input" className={styles.srOnly}>

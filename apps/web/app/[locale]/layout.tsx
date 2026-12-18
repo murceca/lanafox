@@ -33,7 +33,9 @@ export default async function LocalizedLayout({
         {t("skip")}
       </a>
       <SiteHeader locale={locale} />
-      <main id="main-content">{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <SiteFooter locale={locale} />
       <ChatWidget />
     </NextIntlClientProvider>

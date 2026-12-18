@@ -66,8 +66,21 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         detailsRef.current.querySelector("summary")?.focus();
       }
     };
+    const onPointerDown = (e: PointerEvent) => {
+      if (
+        detailsRef.current?.open &&
+        e.target instanceof Node &&
+        !detailsRef.current.contains(e.target)
+      ) {
+        detailsRef.current.open = false;
+      }
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
   }, []);
 
   const navItems: { label: string; target: string; active: boolean }[] = [
@@ -131,7 +144,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={s.label}
+                    aria-label={`${s.label} (${t("opensInNewTab")})`}
                   >
                     <SocialIcon label={s.label} />
                   </a>
@@ -206,6 +219,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   >
                     <SocialIcon label={s.label} />
                     <span>{s.label}</span>
+                    <span className="srOnly"> ({t("opensInNewTab")})</span>
                   </a>
                 </li>
               ))}
