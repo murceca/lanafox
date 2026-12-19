@@ -12,7 +12,8 @@
     "skip": "Přejít na obsah",
     "menuLabel": "Navigační menu",
     "primaryNav": "Hlavní navigace",
-    "siteLanguage": "Jazyk webu"
+    "siteLanguage": "Jazyk webu",
+    "opensInNewTab": "otevře se na nové kartě"
   },
   "Carousel": {
     "label": "Vybrané fotografie",
@@ -21,6 +22,7 @@
     "previous": "Předchozí fotografie",
     "next": "Další fotografie",
     "slide": "Snímek {number}",
+    "slideOf": "Snímek {current} z {total}",
     "alt1": "Zlatý podzim v přírodě",
     "alt2": "Podzimní alej se spadaným listím",
     "alt3": "Elegantní interiér hotelu"
@@ -58,7 +60,8 @@
     "empty": "Galerie se připravuje.",
     "close": "Zavřít",
     "previous": "Předchozí fotografie",
-    "next": "Další fotografie"
+    "next": "Další fotografie",
+    "photoOf": "Fotografie {current} z {total}"
   },
   "Contact": {
     "heading": "Napište mi!",
@@ -70,7 +73,10 @@
     "successTitle": "Děkuji za Vaši zprávu!",
     "successBody": "Ozveme se Vám co nejdříve.",
     "sendAnother": "Odeslat další zprávu",
-    "error": "Váš požadavek se nepodařilo zpracovat. Zkuste to prosím znovu nebo nám napište:"
+    "error": "Váš požadavek se nepodařilo zpracovat. Zkuste to prosím znovu nebo nám napište:",
+    "nameRequired": "Zadejte prosím své jméno (alespoň 2 znaky).",
+    "emailInvalid": "Zadejte prosím platnou e-mailovou adresu.",
+    "messageRequired": "Zadejte prosím zprávu (alespoň 10 znaků)."
   },
   "Faq": {
     "heading": "Často kladené dotazy",
@@ -122,8 +128,8 @@
     }
   },
   "Chat": {
-    "openLabel": "Otevřít asistenta Lana Fox",
-    "closeLabel": "Zavřít asistenta",
+    "openLabel": "Asistent Lana Fox — otevřít chat",
+    "closeLabel": "Asistent Lana Fox — zavřít chat",
     "buttonText": "Asistent",
     "title": "Asistent Lana Fox",
     "subtitle": "Dotazy k focení v Praze, volné termíny a zprávy",
@@ -154,6 +160,8 @@
     "fieldName": "Jméno",
     "fieldEmail": "E-mail",
     "fieldNotes": "Poznámky",
-    "fieldMessage": "Zpráva"
+    "fieldMessage": "Zpráva",
+    "speakerUser": "Vy:",
+    "speakerAssistant": "Asistent:"
   }
 }

@@ -12,7 +12,8 @@
     "skip": "Skip to content",
     "menuLabel": "Navigation menu",
     "primaryNav": "Primary navigation",
-    "siteLanguage": "Site language"
+    "siteLanguage": "Site language",
+    "opensInNewTab": "opens in a new tab"
   },
   "Carousel": {
     "label": "Featured photographs",
@@ -21,6 +22,7 @@
     "previous": "Previous photo",
     "next": "Next photo",
     "slide": "Slide {number}",
+    "slideOf": "Slide {current} of {total}",
     "alt1": "Golden autumn landscape",
     "alt2": "Autumn path with fallen leaves",
     "alt3": "Elegant hotel interior"
@@ -58,7 +60,8 @@
     "empty": "The gallery is being curated.",
     "close": "Close",
     "previous": "Previous photo",
-    "next": "Next photo"
+    "next": "Next photo",
+    "photoOf": "Photo {current} of {total}"
   },
   "Contact": {
     "heading": "Get in touch!",
@@ -70,7 +73,10 @@
     "successTitle": "Thank you for your message!",
     "successBody": "We will get back to you as soon as possible.",
     "sendAnother": "Send another message",
-    "error": "We could not process your request. Please try again or email us:"
+    "error": "We could not process your request. Please try again or email us:",
+    "nameRequired": "Please enter your name (at least 2 characters).",
+    "emailInvalid": "Please enter a valid email address.",
+    "messageRequired": "Please enter a message (at least 10 characters)."
   },
   "Faq": {
     "heading": "Frequently Asked Questions",
@@ -154,6 +160,8 @@
     "fieldName": "Name",
     "fieldEmail": "Email",
     "fieldNotes": "Notes",
-    "fieldMessage": "Message"
+    "fieldMessage": "Message",
+    "speakerUser": "You:",
+    "speakerAssistant": "Assistant:"
   }
 }

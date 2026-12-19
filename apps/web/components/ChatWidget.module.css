@@ -80,6 +80,11 @@
 }
 
 .headerBtn {
+  min-width: 2rem;
+  min-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.3rem 0.55rem;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 6px;
@@ -148,6 +153,7 @@
 }
 
 .quickChip {
+  min-height: 2rem;
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -191,6 +197,7 @@
 }
 
 .slotBtn {
+  min-height: 2rem;
   padding: 0.3rem 0.55rem;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -295,9 +302,13 @@
 }
 
 .statusPending {
+  margin: 0;
+  padding: 0.35rem 0.9rem;
   font-size: 0.8rem;
   color: var(--text-muted);
   font-style: italic;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .composer {

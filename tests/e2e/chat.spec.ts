@@ -90,7 +90,7 @@ test.describe("Trilingual AI Chatbot Widget (EN / UK / CS)", () => {
     await page.goto("/uk/");
 
     await page
-      .getByRole("button", { name: "Відкрити асистента Lana Fox" })
+      .getByRole("button", { name: "Асистент Lana Fox — відкрити чат" })
       .click();
     const dialog = page.getByRole("dialog", { name: "Асистент Lana Fox" });
     await expect(dialog).toBeVisible();
@@ -127,7 +127,7 @@ test.describe("Trilingual AI Chatbot Widget (EN / UK / CS)", () => {
     await page.goto("/cs/");
 
     await page
-      .getByRole("button", { name: "Otevřít asistenta Lana Fox" })
+      .getByRole("button", { name: "Asistent Lana Fox — otevřít chat" })
       .click();
     const dialog = page.getByRole("dialog", { name: "Asistent Lana Fox" });
     await expect(dialog).toBeVisible();

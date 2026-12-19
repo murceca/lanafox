@@ -39,6 +39,7 @@ export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [loadedAll, setLoadedAll] = useState(false);
+  const [manualSlideAnnouncement, setManualSlideAnnouncement] = useState("");
 
   ReactDOM.preload(slides[0]!.src, {
     as: "image",
@@ -80,13 +81,26 @@ export function HeroCarousel() {
     };
   }, [paused, slides.length]);
 
+  const announceSlide = (nextIdx: number) => {
+    const slide = slides[nextIdx];
+    const prefix = t("slideOf", {
+      current: nextIdx + 1,
+      total: slides.length,
+    });
+    setManualSlideAnnouncement(slide ? `${prefix}: ${slide.alt}` : prefix);
+  };
+
   const goPrev = () => {
     setLoadedAll(true);
-    setIndex((prev) => (prev - 1 + slides.length) % slides.length);
+    const nextIdx = (index - 1 + slides.length) % slides.length;
+    setIndex(nextIdx);
+    announceSlide(nextIdx);
   };
   const goNext = () => {
     setLoadedAll(true);
-    setIndex((prev) => (prev + 1) % slides.length);
+    const nextIdx = (index + 1) % slides.length;
+    setIndex(nextIdx);
+    announceSlide(nextIdx);
   };
 
   const carouselLabel = t("label");
@@ -118,6 +132,11 @@ export function HeroCarousel() {
             <figure
               key={slide.src}
               className={`${styles.slide} ${active ? styles.slideActive : ""}`}
+              aria-roledescription="slide"
+              aria-label={t("slideOf", {
+                current: i + 1,
+                total: slides.length,
+              })}
               aria-hidden={!active}
             >
               <picture>
@@ -163,6 +182,10 @@ export function HeroCarousel() {
         })}
       </div>
 
+      <div className="srOnly" aria-live="polite" aria-atomic="true">
+        {manualSlideAnnouncement}
+      </div>
+
       <div className={styles.controlsBar}>
         <button
           type="button"
@@ -173,7 +196,7 @@ export function HeroCarousel() {
             goPrev();
           }}
         >
-          ‹
+          <span aria-hidden="true">‹</span>
         </button>
 
         <div className={styles.dots}>
@@ -188,6 +211,7 @@ export function HeroCarousel() {
                 setPaused(true);
                 setLoadedAll(true);
                 setIndex(i);
+                announceSlide(i);
               }}
             />
           ))}
@@ -202,7 +226,7 @@ export function HeroCarousel() {
             goNext();
           }}
         >
-          ›
+          <span aria-hidden="true">›</span>
         </button>
 
         <button
@@ -212,7 +236,7 @@ export function HeroCarousel() {
           aria-pressed={paused}
           onClick={() => setPaused((p) => !p)}
         >
-          {paused ? "▶" : "❚❚"}
+          <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
         </button>
       </div>
     </section>

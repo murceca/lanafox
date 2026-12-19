@@ -46,10 +46,10 @@
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.65rem;
+  gap: 0.45rem;
+  padding: 0.3rem 0.6rem;
   border-radius: 999px;
-  background: rgba(17, 17, 17, 0.68);
+  background: rgba(17, 17, 17, 0.82);
   backdrop-filter: blur(4px);
 }
 
@@ -82,26 +82,51 @@
 .dots {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.2rem;
 }
 
 .dot {
   appearance: none;
-  width: 0.7rem;
-  height: 0.7rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
   padding: 0;
-  border-radius: 50%;
-  border: 1px solid #ffffff;
-  background: rgba(255, 255, 255, 0.3);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
-.dotActive {
+.dot::after {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background-color 0.15s ease;
+}
+
+.dotActive::after {
   background: #ffffff;
 }
 
 .dot:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .dot::after {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .dotActive::after {
+    background: Highlight;
+    border-color: Highlight;
+  }
 }
 
