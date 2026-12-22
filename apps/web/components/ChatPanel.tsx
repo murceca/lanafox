@@ -16,6 +16,7 @@ import {
   type Locale,
   type PendingAction,
 } from "@lanafox/contracts";
+import { href } from "../content/site";
 import { apiUrl } from "../lib/api";
 import { executeRecaptcha, preloadRecaptcha } from "../lib/recaptcha";
 import { createUuid } from "../lib/uuid";
@@ -564,6 +565,13 @@ export function ChatPanel({
           {t("send")}
         </button>
       </form>
+      <p className={styles.recaptchaNotice}>
+        {t.rich("privacyNotice", {
+          privacy: (chunks) => (
+            <a href={href(locale, "privacy-policy")}>{chunks}</a>
+          ),
+        })}
+      </p>
     </section>
   );
 }

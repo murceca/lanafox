@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { contactSchema } from "@lanafox/contracts";
-import { site, type Locale } from "../content/site";
+import { href, site, type Locale } from "../content/site";
 import { apiUrl } from "../lib/api";
 import { executeRecaptcha, preloadRecaptcha } from "../lib/recaptcha";
 import { createUuid } from "../lib/uuid";
@@ -272,6 +272,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
             >
               {status === "pending" ? t("pending") : t("send")}
             </button>
+
+            <p className={styles.recaptchaNotice}>
+              {t.rich("privacyNotice", {
+                privacy: (chunks) => (
+                  <a href={href(locale, "privacy-policy")}>{chunks}</a>
+                ),
+              })}
+            </p>
 
             {status === "error" && (
               <div className={styles.alertError} role="alert">

@@ -2,52 +2,63 @@
   "en": {
     "privacy-policy": [
       [
-        "About this website",
+        "Data controller and contact",
         [
-          "Lana Fox is a photography portfolio at lanafox.eu. For questions about this page or your correspondence, contact contact@lanafox.eu."
+          "The data controller for lanafox.eu is Svitlana Hryshchuk (operating as Lana Fox), based in Prague, Czechia. For privacy questions or to exercise your rights, write to contact@lanafox.eu."
         ]
       ],
       [
-        "Information you provide",
+        "Information you provide and why we process it",
         [
-          "The contact form asks for your name, email address, and message. These details are used to receive and respond to your inquiry. Please do not include sensitive information that is not needed for your inquiry."
+          "Contact form: asks for your name, email address, and message. We process these details to respond to your inquiry and take pre-contractual steps at your request (Article 6(1)(b) GDPR).",
+          "AI chat assistant: when you use the automated AI assistant, your messages and—if you choose to submit one—tentative booking or contact details (name, email, shoot type, location, preferred time slot, and optional notes) are processed to answer questions, check calendar availability, and prepare a tentative hold or inquiry (Article 6(1)(b) GDPR).",
+          "Providing your name, email address, and message (or booking details) is necessary to respond to your request; without them, we cannot process the inquiry or tentative booking through the website (Article 13(2)(e) GDPR). Please do not include sensitive personal data that is not needed for your inquiry."
         ]
       ],
       [
-        "How the website processes information",
+        "Technical processing, recipients, and international transfers",
         [
-          "Public photographs are delivered by Cloudinary. Loading an image sends a request to that service, which may receive technical information such as your IP address and browser details.",
-          "The contact endpoint runs on Microsoft Azure and delivers messages through Azure Communication Services. A submission identifier and keyed cryptographic fingerprints are used to prevent duplicate messages and limit abuse; rate-limit records do not contain your message text or plaintext email address.",
-          "Traffic security and bot protection for the contact form and chat assistant are provided by Cloudflare (including Cloudflare Turnstile), which processes technical request signals strictly to prevent automated abuse."
+          "Public photographs are delivered by Cloudinary, which may receive technical request data such as your IP address and browser details.",
+          "The API runs on Microsoft Azure (Azure Functions, Azure Table Storage, and Azure Communication Services) to store temporary state, deliver contact messages, and check availability or create tentative holds in Microsoft Graph Calendar.",
+          "AI chat prompts and responses are processed by Google (Google Gemini API) to generate replies.",
+          "Traffic security and bot protection for the contact form and chat assistant are provided by Cloudflare (including Cloudflare Turnstile), which processes technical request signals strictly for security and abuse prevention based on our legitimate interest (Article 6(1)(f) GDPR).",
+          "Some of these providers (Cloudflare, Cloudinary, Microsoft, Google) may process data outside the European Economic Area, including in the United States, under applicable safeguards such as the EU–US Data Privacy Framework or Standard Contractual Clauses."
         ]
       ],
       [
         "Cookies and external links",
         [
-          "This website does not use advertising trackers, analytics scripts, login cookies, or social-network embeds. Language selection is encoded in the page URL.",
+          "This website does not use advertising trackers, analytics scripts, login cookies, or social-network embeds. Language selection is encoded in the page URL. Strictly necessary security mechanisms (such as Cloudflare Turnstile) operate solely to protect the website from automated abuse.",
           "Social profile links open external websites that operate under their own privacy policies. We do not control their data processing."
         ]
       ],
       [
         "Retention and security",
         [
-          "Contact messages become correspondence in the receiving mailbox. Contact us about access to or removal of that correspondence.",
-          "Duplicate-submission records are retained for 24 hours and rate-limit counters for up to two hours, followed by scheduled cleanup. Operational telemetry is retained for 30 days. Logs exclude message bodies and credentials.",
-          "No transmission or storage system can be guaranteed completely secure. Do not use this form for confidential or urgent information."
+          "Contact messages and confirmed booking details become correspondence in the receiving mailbox or calendar and are kept only as long as needed to handle your inquiry or photography engagement.",
+          "Encrypted AI chat conversation checkpoints in Azure Table Storage and duplicate-submission records are retained for 24 hours; keyed rate-limit counters (which do not store message bodies or plaintext email addresses) are retained for up to 2 hours, followed by scheduled cleanup. Operational telemetry is retained for 30 days without message bodies or credentials.",
+          "No transmission or storage system can be guaranteed completely secure. Do not use the contact form or chat for confidential or urgent information."
         ]
       ],
       [
-        "Questions and updates",
+        "Your rights and supervisory authority",
         [
-          "Write to contact@lanafox.eu with questions about the information you submitted or this website. This policy is updated when the website’s integrations or data practices change."
+          "Under the GDPR, you have the right to request access to, rectification or erasure of, or restriction of processing of your personal data, as well as the right to data portability and the right to object to processing based on legitimate interests. Contact contact@lanafox.eu to exercise any of these rights.",
+          "You also have the right to lodge a complaint with a supervisory authority. In Czechia, the competent authority is the Office for Personal Data Protection (Úřad pro ochranu osobních údajů — ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, Czechia (https://uoou.gov.cz)."
+        ]
+      ],
+      [
+        "Updates",
+        [
+          "This policy is updated when the website’s integrations or data practices change."
         ]
       ]
     ],
     "terms-and-conditions": [
       [
-        "Using the portfolio",
+        "Service provider and website",
         [
-          "This website presents photography by Lana Fox. You may browse the public pages and contact the photographer about the work."
+          "This website (lanafox.eu) presents the photography portfolio of Svitlana Hryshchuk (operating as Lana Fox), Prague, Czechia. Contact: contact@lanafox.eu."
         ]
       ],
       [
@@ -57,9 +68,9 @@
         ]
       ],
       [
-        "Inquiries and photography services",
+        "Inquiries, AI assistant, and photography services",
         [
-          "Sending a contact message does not confirm a booking, a price, or availability. Any photography engagement and its terms must be agreed separately with the photographer. The website does not process payments or create customer accounts."
+          "Sending a contact message or submitting a tentative booking request through the automated AI assistant does not confirm a booking, price, or final availability. All photography engagements and terms are confirmed directly with the photographer. The website does not process payments or create customer accounts."
         ]
       ],
       [
@@ -91,52 +102,63 @@
   "uk": {
     "privacy-policy": [
       [
-        "Про цей сайт",
+        "Контролер даних і контакти",
         [
-          "Lana Fox — фотографічне портфоліо за адресою lanafox.eu. З питаннями щодо цієї сторінки або вашого листування звертайтеся на contact@lanafox.eu."
+          "Контролером персональних даних для lanafox.eu є Світлана Грищук (діє під брендом Lana Fox), м. Прага, Чехія. З питань конфіденційності або для реалізації ваших прав пишіть на contact@lanafox.eu."
         ]
       ],
       [
-        "Інформація, яку ви надаєте",
+        "Які дані ви надаєте та мета й правова підстава обробки",
         [
-          "Форма зв’язку запитує ваше ім’я, електронну адресу та повідомлення. Ці дані використовуються для отримання вашого запиту й відповіді на нього. Не надсилайте чутливу інформацію, яка не потрібна для вашого запиту."
+          "Форма зв’язку: запитує ваше ім’я, електронну адресу та повідомлення. Ми обробляємо ці дані для відповіді на ваш запит і вжиття переддоговірних заходів за вашим зверненням (ст. 6(1)(b) GDPR).",
+          "ШІ-асистент у чаті: під час використання автоматизованого ШІ-асистента обробляються ваші повідомлення та—якщо ви вирішите надіслати запит—дані для попереднього бронювання або звернення (ім’я, ел. пошта, тип зйомки, локація, обраний часовий слот і необов’язкові примітки) для відповідей на питання, перевірки доступності календаря та підготовки попереднього запиту (ст. 6(1)(b) GDPR).",
+          "Надання імені, електронної адреси та повідомлення (або деталей бронювання) необхідне для опрацювання вашого звернення; без них ми не зможемо обробити запит через сайт (ст. 13(2)(e) GDPR). Будь ласка, не надсилайте чутливих даних, які не потрібні для вашого запиту."
         ]
       ],
       [
-        "Як сайт обробляє інформацію",
+        "Технічна обробка, отримувачі та міжнародна передача даних",
         [
-          "Публічні фотографії доставляються через Cloudinary. Завантаження зображення надсилає запит до цього сервісу, який може отримувати технічні відомості, зокрема IP-адресу та інформацію про браузер.",
-          "Сервер форми зв’язку працює в Microsoft Azure та надсилає листи через Azure Communication Services. Ідентифікатор запиту та криптографічні відбитки використовуються для запобігання дублюванню повідомлень і зловживанням. Записи обмеження частоти не містять тексту повідомлення або електронної адреси у відкритому вигляді.",
-          "Захист трафіку та перевірку від автоматизованого зловживання для форми зв’язку й чат-помічника забезпечує Cloudflare (зокрема Cloudflare Turnstile), який обробляє технічні параметри запиту виключно з метою безпеки."
+          "Публічні фотографії доставляються через Cloudinary, який може отримувати технічні дані запиту, зокрема IP-адресу та відомості про браузер.",
+          "Серверна частина працює в Microsoft Azure (Azure Functions, Azure Table Storage та Azure Communication Services) для тимчасового зберігання стану, надсилання повідомлень і перевірки або попереднього бронювання слотів у Microsoft Graph Calendar.",
+          "Повідомлення ШІ-асистента обробляються сервісом Google (Google Gemini API) для формування відповідей.",
+          "Захист трафіку та запобігання автоматизованим зловживанням для форми зв’язку й чату забезпечує Cloudflare (зокрема Cloudflare Turnstile), який обробляє технічні параметри запиту виключно з метою безпеки на підставі нашого законного інтересу (ст. 6(1)(f) GDPR).",
+          "Деякі з цих постачальників (Cloudflare, Cloudinary, Microsoft, Google) можуть обробляти дані за межами Європейської економічної зони, зокрема у США, із застосуванням відповідних гарантій (таких як EU–US Data Privacy Framework або Стандартні договірні положення)."
         ]
       ],
       [
         "Файли cookie та зовнішні посилання",
         [
-          "Цей сайт не використовує рекламних трекерів, аналітичних скриптів, файлів cookie для входу чи вбудованих віджетів соціальних мереж. Вибрана мова визначається адресою сторінки.",
+          "Цей сайт не використовує рекламних трекерів, аналітичних скриптів, файлів cookie для входу чи вбудованих віджетів соціальних мереж. Вибрана мова визначається адресою сторінки. Виключно необхідні механізми безпеки (зокрема Cloudflare Turnstile) працюють лише для захисту сайту від автоматизованих зловживань.",
           "Посилання на соціальні профілі відкривають зовнішні сайти, які діють відповідно до власних політик конфіденційності. Ми не контролюємо обробку даних на цих сайтах."
         ]
       ],
       [
         "Зберігання та захист",
         [
-          "Повідомлення з форми стають листуванням у поштовій скриньці одержувача. Звертайтеся до нас щодо доступу до цього листування або його видалення.",
-          "Записи захисту від дублікатів зберігаються протягом 24 годин, а лічильники обмеження частоти — до двох годин із подальшим плановим очищенням. Операційна телеметрія зберігається протягом 30 днів. Журнали не містять текстів повідомлень або облікових даних.",
-          "Жодна система передавання чи зберігання не гарантує абсолютної безпеки. Не використовуйте цю форму для конфіденційних або термінових відомостей."
+          "Повідомлення з форми та підтверджені звернення щодо бронювання зберігаються у поштовій скриньці або календарі лише протягом часу, необхідного для опрацювання запиту чи надання послуг.",
+          "Зашифровані контрольні точки розмов ШІ-асистента в Azure Table Storage та записи захисту від дублікатів зберігаються протягом 24 годин; криптографічні лічильники обмеження частоти (які не містять текстів повідомлень чи відкритих електронних адрес) — до 2 годин із подальшим плановим видаленням. Операційна телеметрія зберігається 30 днів без текстів повідомлень і облікових даних.",
+          "Жодна система передавання чи зберігання не гарантує абсолютної безпеки. Не використовуйте форму чи чат для конфіденційної або термінової інформації."
         ]
       ],
       [
-        "Питання та оновлення",
+        "Ваші права та наглядовий орган",
         [
-          "Пишіть на contact@lanafox.eu з питаннями про надіслану інформацію або цей сайт. Ця політика оновлюється у разі зміни інтеграцій чи способів обробки даних."
+          "Відповідно до GDPR ви маєте право вимагати доступу до своїх персональних даних, їх виправлення або видалення, обмеження обробки, перенесення даних, а також право заперечувати проти обробки на підставі законного інтересу. Для реалізації цих прав звертайтеся на contact@lanafox.eu.",
+          "Ви також маєте право подати скаргу до наглядового органу. У Чехії компетентним органом є Управління із захисту персональних даних (Úřad pro ochranu osobních údajů — ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, Чехія (https://uoou.gov.cz)."
+        ]
+      ],
+      [
+        "Оновлення",
+        [
+          "Ця політика оновлюється у разі зміни інтеграцій або способів обробки даних."
         ]
       ]
     ],
     "terms-and-conditions": [
       [
-        "Користування портфоліо",
+        "Постачальник послуг і сайт",
         [
-          "Цей сайт представляє фотографії Lana Fox. Ви можете переглядати публічні сторінки й звертатися до фотографа щодо робіт."
+          "Цей сайт (lanafox.eu) представляє фотографічне портфоліо Світлани Грищук (діє під брендом Lana Fox), м. Прага, Чехія. Контакт: contact@lanafox.eu."
         ]
       ],
       [
@@ -146,9 +168,9 @@
         ]
       ],
       [
-        "Запити та фотографічні послуги",
+        "Запити, ШІ-асистент і фотографічні послуги",
         [
-          "Надсилання повідомлення не підтверджує бронювання, ціну або доступність фотографа. Послуги та їхні умови погоджуються окремо з фотографом. Сайт не обробляє платежі й не створює облікових записів клієнтів."
+          "Надсилання повідомлення через форму або попереднього запиту через автоматизованого ШІ-асистента не підтверджує бронювання, ціну чи остаточну доступність. Усі послуги та умови узгоджуються безпосередньо з фотографом. Сайт не обробляє платежі й не створює облікових записів клієнтів."
         ]
       ],
       [
@@ -180,52 +202,63 @@
   "cs": {
     "privacy-policy": [
       [
-        "O tomto webu",
+        "Správce údajů a kontakt",
         [
-          "Lana Fox je fotografické portfolio na adrese lanafox.eu. S dotazy ohledně této stránky nebo Vaší korespondence se obracejte na contact@lanafox.eu."
+          "Správcem osobních údajů pro web lanafox.eu je Svitlana Hryshchuk (působící pod značkou Lana Fox), se sídlem v Praze, Česká republika. S dotazy ohledně ochrany údajů nebo pro uplatnění svých práv pište na contact@lanafox.eu."
         ]
       ],
       [
-        "Informace, které poskytujete",
+        "Jaké údaje poskytujete, účel a právní základ",
         [
-          "Kontaktní formulář vyžaduje Vaše jméno, e-mailovou adresu a zprávu. Tyto údaje slouží k přijetí Vašeho dotazu a odpovědi na něj. Neuvádějte prosím citlivé informace, které nejsou pro Váš dotaz nezbytné."
+          "Kontaktní formulář: vyžaduje Vaše jméno, e-mailovou adresu a zprávu. Tyto údaje zpracováváme k vyřízení Vašeho dotazu a provedení předsmluvních opatření na Vaši žádost (čl. 6 odst. 1 písm. b) GDPR).",
+          "AI chatovací asistent: při použití automatizovaného AI asistenta jsou zpracovávány Vaše zprávy a—pokud se rozhodnete je odeslat—údaje pro předběžnou rezervaci či zprávu (jméno, e-mail, typ focení, lokalita, zvolený termín a volitelné poznámky) za účelem zodpovězení dotazů, ověření dostupnosti v kalendáři a přípravy předběžné rezervace (čl. 6 odst. 1 písm. b) GDPR).",
+          "Poskytnutí jména, e-mailové adresy a zprávy (nebo údajů k rezervaci) je nezbytné k vyřízení Vašeho požadavku; bez nich nemůžeme dotaz ani předběžnou rezervaci přes web zpracovat (čl. 13 odst. 2 písm. e) GDPR). Neuvádějte prosím citlivé osobní údaje, které nejsou pro Váš dotaz nutné."
         ]
       ],
       [
-        "Jak web zpracovává informace",
+        "Technické zpracování, příjemci a předávání do třetích zemí",
         [
-          "Veřejné fotografie jsou doručovány prostřednictvím služby Cloudinary. Načtení obrázku odešle požadavek této službě, která může obdržet technické údaje, například Vaši IP adresu a informace o prohlížeči.",
-          "Rozhraní kontaktního formuláře běží na platformě Microsoft Azure a zprávy doručuje prostřednictvím služby Azure Communication Services. Identifikátor odeslání a kryptografické otisky slouží k předcházení duplicitním zprávám a omezení zneužití; záznamy o omezení četnosti neobsahují text Vaší zprávy ani e-mailovou adresu v čitelné podobě.",
-          "Zabezpečení provozu a ochranu proti automatizovanému zneužití u kontaktního formuláře a chatovacího asistenta zajišťuje společnost Cloudflare (včetně služby Cloudflare Turnstile), která zpracovává technické údaje požadavku výhradně za účelem ochrany před boty."
+          "Veřejné fotografie jsou doručovány prostřednictvím služby Cloudinary, která může obdržet technické údaje požadavku, například Vaši IP adresu a informace o prohlížeči.",
+          "Rozhraní API běží na platformě Microsoft Azure (Azure Functions, Azure Table Storage a Azure Communication Services) pro dočasné uložení stavu, doručování zpráv a ověřování dostupnosti či vytváření předběžných termínů v Microsoft Graph Calendar.",
+          "Zprávy AI chatovacího asistenta zpracovává služba Google (Google Gemini API) za účelem generování odpovědí.",
+          "Zabezpečení provozu a ochranu proti automatizovanému zneužití u kontaktního formuláře a chatu zajišťuje společnost Cloudflare (včetně služby Cloudflare Turnstile), která zpracovává technické signály požadavku výhradně za účelem bezpečnosti na základě našeho oprávněného zájmu (čl. 6 odst. 1 písm. f) GDPR).",
+          "Někteří z těchto poskytovatelů (Cloudflare, Cloudinary, Microsoft, Google) mohou zpracovávat údaje mimo Evropský hospodářský prostor, včetně USA, na základě příslušných záruk, jako je rámec EU–US Data Privacy Framework nebo standardní smluvní doložky."
         ]
       ],
       [
         "Soubory cookie a externí odkazy",
         [
-          "Tento web nepoužívá reklamní sledovací prvky, analytické skripty, přihlašovací soubory cookie ani vložené prvky sociálních sítí. Zvolený jazyk je zakódován v adrese URL stránky.",
+          "Tento web nepoužívá reklamní sledovací prvky, analytické skripty, přihlašovací soubory cookie ani vložené prvky sociálních sítí. Zvolený jazyk je zakódován v adrese URL stránky. Nezbytné bezpečnostní mechanismy (například Cloudflare Turnstile) slouží výhradně k ochraně webu před automatizovaným zneužitím.",
           "Odkazy na profily na sociálních sítích otevírají externí weby, které se řídí vlastními zásadami ochrany osobních údajů. Nad jejich zpracováním údajů nemáme kontrolu."
         ]
       ],
       [
         "Uchovávání a zabezpečení",
         [
-          "Zprávy z kontaktního formuláře se stávají korespondencí v přijímající e-mailové schránce. Ohledně přístupu k této korespondenci nebo jejího odstranění nás kontaktujte.",
-          "Záznamy o ochraně proti duplicitám jsou uchovávány po dobu 24 hodin a počitadla omezení četnosti po dobu až dvou hodin s následným plánovaným mazáním. Provozní telemetrie je uchovávána po dobu 30 dnů. Protokoly neobsahují texty zpráv ani přihlašovací údaje.",
-          "Žádný systém přenosu ani ukládání dat nemůže zaručit absolutní bezpečnost. Nepoužívejte tento formulář pro důvěrné nebo naléhavé informace."
+          "Zprávy z kontaktního formuláře a potvrzené poptávky termínů se stávají součástí korespondence v e-mailové schránce nebo kalendáři a jsou uchovávány pouze po dobu nezbytnou k vyřízení dotazu či fotografické zakázky.",
+          "Šifrované kontrolní body konverzací AI asistenta v Azure Table Storage a záznamy ochrany proti duplicitám jsou uchovávány po dobu 24 hodin; kryptografické otisky omezení četnosti (které neobsahují texty zpráv ani čitelné e-maily) po dobu až 2 hodin s následným plánovaným mazáním. Provozní telemetrie je uchovávána po dobu 30 dnů bez textů zpráv a přihlašovacích údajů.",
+          "Žádný systém přenosu ani ukládání dat nemůže zaručit absolutní bezpečnost. Nepoužívejte formulář ani chat pro důvěrné nebo naléhavé informace."
         ]
       ],
       [
-        "Dotazy a aktualizace",
+        "Vaše práva a dozorový úřad",
         [
-          "S dotazy ohledně odeslaných údajů nebo tohoto webu pište na contact@lanafox.eu. Tyto zásady jsou aktualizovány při změně integrací webu nebo postupů zpracování údajů."
+          "Podle GDPR máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování, přenositelnost údajů a právo vznést námitku proti zpracování založenému na oprávněném zájmu. Pro uplatnění těchto práv napište na contact@lanafox.eu.",
+          "Máte také právo podat stížnost u dozorového úřadu. V České republice je příslušným úřadem Úřad pro ochranu osobních údajů (ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, Česká republika (https://uoou.gov.cz)."
+        ]
+      ],
+      [
+        "Aktualizace",
+        [
+          "Tyto zásady jsou aktualizovány při změně integrací webu nebo postupů zpracování údajů."
         ]
       ]
     ],
     "terms-and-conditions": [
       [
-        "Používání portfolia",
+        "Poskytovatel služeb a web",
         [
-          "Tento web prezentuje fotografie autorky Lana Fox. Veřejné stránky můžete volně prohlížet a kontaktovat fotografku ohledně její práce."
+          "Tento web (lanafox.eu) prezentuje fotografické portfolio Svitlany Hryshchuk (působící pod značkou Lana Fox), Praha, Česká republika. Kontakt: contact@lanafox.eu."
         ]
       ],
       [
@@ -235,9 +268,9 @@
         ]
       ],
       [
-        "Dotazy a fotografické služby",
+        "Dotazy, AI asistent a fotografické služby",
         [
-          "Odeslání kontaktní zprávy nepotvrzuje rezervaci, cenu ani dostupnost termínu. Každá fotografická zakázka a její podmínky musí být sjednány samostatně s fotografkou. Web nezpracovává platby ani nevytváří zákaznické účty."
+          "Odeslání kontaktní zprávy ani předběžné poptávky prostřednictvím automatizovaného AI asistenta nepotvrzuje rezervaci, cenu ani konečnou dostupnost termínu. Každá fotografická zakázka a její podmínky jsou potvrzeny přímo fotografkou. Web nezpracovává platby ani nevytváří zákaznické účty."
         ]
       ],
       [
@@ -249,19 +282,19 @@
       [
         "Externí weby",
         [
-          "Odkazy na profily na sociálních sítích a další externí weby jsou poskytovány pro Vaše pohodlí. Jejich obsah a služby spravují příslušní provozovatelé."
+          "Odkazy na profily na sociálních sítích a další externí weby jsou poskytovány pro pohodlí. Jejich obsah a služby spravují příslušní provozovatelé."
         ]
       ],
       [
         "Dostupnost a opravy",
         [
-          "Portfolio může být aktualizováno nebo dočasně nedostupné. Pokud narazíte na nepřesný údaj, nefunkční odkaz nebo materiál, který by podle Vás měl být odstraněn, napište na contact@lanafox.eu."
+          "Portfolio může být aktualizováno nebo dočasně nedostupné. Pokud naleznete nepřesný údaj, nefunkční odkaz nebo materiál, o kterém se domníváte, že by měl být odstraněn, kontaktujte nás na contact@lanafox.eu."
         ]
       ],
       [
         "Kontakt",
         [
-          "Dotazy ohledně tohoto webu, fotografií nebo těchto podmínek můžete posílat na contact@lanafox.eu."
+          "Dotazy ohledně tohoto webu, fotografií nebo těchto podmínek můžete zasílat na contact@lanafox.eu."
         ]
       ]
     ]
