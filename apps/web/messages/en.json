@@ -76,7 +76,8 @@
     "error": "We could not process your request. Please try again or email us:",
     "nameRequired": "Please enter your name (at least 2 characters).",
     "emailInvalid": "Please enter a valid email address.",
-    "messageRequired": "Please enter a message (at least 10 characters)."
+    "messageRequired": "Please enter a message (at least 10 characters).",
+    "privacyNotice": "By sending a message, you acknowledge our <privacy>Privacy Policy</privacy>."
   },
   "Faq": {
     "heading": "Frequently Asked Questions",
@@ -132,8 +133,8 @@
     "closeLabel": "Close assistant",
     "buttonText": "Assistant",
     "title": "Lana Fox Assistant",
-    "subtitle": "Prague photography FAQ, availability & inquiries",
-    "welcome": "Hi! I can answer photography FAQs, check open Prague dates, prepare a tentative booking request, or draft a message to Lana.",
+    "subtitle": "Automated AI assistant • FAQ, Prague dates & inquiries",
+    "welcome": "Hi! I’m an automated AI assistant for Lana Fox. I can answer photography FAQs, check open Prague dates, prepare a tentative booking request, or draft a message to Svitlana.",
     "quickFaq": "RAW files & delivery",
     "quickFaqPrompt": "How long does editing take and do you provide RAW files?",
     "quickAvailability": "Check open slots",
@@ -162,6 +163,7 @@
     "fieldNotes": "Notes",
     "fieldMessage": "Message",
     "speakerUser": "You:",
-    "speakerAssistant": "Assistant:"
+    "speakerAssistant": "Assistant:",
+    "privacyNotice": "Messages are processed by an AI assistant (Google Gemini). See our <privacy>Privacy Policy</privacy>."
   }
 }

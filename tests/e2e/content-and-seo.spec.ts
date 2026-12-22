@@ -144,7 +144,7 @@ test.describe("Bilingual content parity and SEO metadata", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Політика конфіденційності" }),
     ).toBeVisible();
-    await expect(page.locator("article section")).toHaveCount(6);
+    await expect(page.locator("article section")).toHaveCount(7);
     await expect(page.locator("article")).not.toContainText("Локальний перегляд");
 
     await page.locator("header a[href='/en/privacy-policy/']").first().click();
@@ -152,7 +152,7 @@ test.describe("Bilingual content parity and SEO metadata", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Privacy policy" }),
     ).toBeVisible();
-    await expect(page.locator("article section")).toHaveCount(6);
+    await expect(page.locator("article section")).toHaveCount(7);
     await expect(page.locator("article")).not.toContainText("Local previews");
   });
 
@@ -198,7 +198,7 @@ test.describe("Bilingual content parity and SEO metadata", () => {
         name: "Zásady ochrany osobních údajů",
       }),
     ).toBeVisible();
-    await expect(page.locator("article section")).toHaveCount(6);
+    await expect(page.locator("article section")).toHaveCount(7);
 
     await page.locator("header a[href='/en/privacy-policy/']").first().click();
     await expect(page).toHaveURL(/\/en\/privacy-policy\/$/);
@@ -246,6 +246,29 @@ test.describe("Bilingual content parity and SEO metadata", () => {
     expect(await robotsRes.text()).toContain(
       "Sitemap: https://lanafox.eu/sitemap.xml",
     );
+  });
+
+  test("renders GDPR Art. 13 disclosures on privacy policy and AI Act Art. 50 notice in chat", async ({
+    page,
+  }) => {
+    await page.goto("/en/privacy-policy/");
+    await expect(page.locator("article section")).toHaveCount(7);
+    await expect(page.locator("article")).toContainText("Svitlana Hryshchuk");
+    await expect(page.locator("article")).toContainText("Google Gemini API");
+    await expect(page.locator("article")).toContainText("Microsoft Graph Calendar");
+    await expect(page.locator("article")).toContainText("ÚOOÚ");
+
+    await page.goto("/en/contact/");
+    await expect(
+      page.locator("form a[href='/en/privacy-policy/']"),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Open Lana Fox assistant" }).click();
+    const dialog = page.getByRole("dialog", { name: "Lana Fox Assistant" });
+    await expect(dialog).toContainText(/automated AI assistant/i);
+    await expect(
+      dialog.locator("a[href='/en/privacy-policy/']"),
+    ).toBeVisible();
   });
 
   test("meets mobile LCP (<= 2.5s) and CLS (<= 0.1) budgets on home page", async ({

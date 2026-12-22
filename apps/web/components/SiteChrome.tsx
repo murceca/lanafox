@@ -51,11 +51,15 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const slug = resolveCurrentSlug(pathname);
   const t = useTranslations("Site");
   const detailsRef = useRef<HTMLDetailsElement>(null);
+  const prevPathnameRef = useRef(pathname);
   const [logoW, logoH] = getImageDimensions("/images/logo.png");
 
   useEffect(() => {
-    if (detailsRef.current) {
-      detailsRef.current.open = false;
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      if (detailsRef.current) {
+        detailsRef.current.open = false;
+      }
     }
   }, [pathname]);
 

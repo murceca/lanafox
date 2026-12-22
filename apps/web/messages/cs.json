@@ -76,7 +76,8 @@
     "error": "Váš požadavek se nepodařilo zpracovat. Zkuste to prosím znovu nebo nám napište:",
     "nameRequired": "Zadejte prosím své jméno (alespoň 2 znaky).",
     "emailInvalid": "Zadejte prosím platnou e-mailovou adresu.",
-    "messageRequired": "Zadejte prosím zprávu (alespoň 10 znaků)."
+    "messageRequired": "Zadejte prosím zprávu (alespoň 10 znaků).",
+    "privacyNotice": "Odesláním zprávy potvrzujete seznámení se <privacy>Zásadami ochrany osobních údajů</privacy>."
   },
   "Faq": {
     "heading": "Často kladené dotazy",
@@ -132,8 +133,8 @@
     "closeLabel": "Asistent Lana Fox — zavřít chat",
     "buttonText": "Asistent",
     "title": "Asistent Lana Fox",
-    "subtitle": "Dotazy k focení v Praze, volné termíny a zprávy",
-    "welcome": "Ahoj! Mohu odpovědět na dotazy k focení, ověřit volné termíny v Praze, připravit předběžnou rezervaci nebo odeslat zprávu Svitlaně.",
+    "subtitle": "Automatizovaný AI asistent • Dotazy, termíny v Praze a zprávy",
+    "welcome": "Ahoj! Jsem automatizovaný AI asistent pro Lana Fox. Mohu odpovědět na dotazy k focení, ověřit volné termíny v Praze, připravit předběžnou rezervaci nebo odeslat zprávu Svitlaně.",
     "quickFaq": "RAW soubory a dodání",
     "quickFaqPrompt": "Jak dlouho trvá úprava a poskytujete soubory RAW?",
     "quickAvailability": "Volné termíny",
@@ -162,6 +163,7 @@
     "fieldNotes": "Poznámky",
     "fieldMessage": "Zpráva",
     "speakerUser": "Vy:",
-    "speakerAssistant": "Asistent:"
+    "speakerAssistant": "Asistent:",
+    "privacyNotice": "Zprávy zpracovává AI asistent (Google Gemini). Viz <privacy>Zásady ochrany osobních údajů</privacy>."
   }
 }
